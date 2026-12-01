@@ -2002,6 +2002,11 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
 <section id="admin" class="tab hidden">
 <div class="card mithaq-admin-card">
   <div class="mithaq-admin-heading"><div><span class="member-eyebrow">MITHAQ • ADMIN</span><h2>لوحة إدارة ميثاق</h2><p class="muted">إدارة الأعضاء ومراجعة الملفات والنبذات قبل نشرها</p></div><span class="mithaq-admin-shield">🛡️</span></div>
+  <div class="mithaq-admin-navigation" role="group" aria-label="التنقل من لوحة الإدارة">
+   <button id="mithaqAdminGoHome" type="button" class="secondary">⌂ الرئيسية</button>
+   <button id="mithaqAdminGoBack" type="button" class="secondary">← رجوع</button>
+   <button id="mithaqAdminSignOut" type="button" class="secondary">↪ تسجيل الخروج</button>
+  </div>
   <p id="mithaqAdminStatus" class="notice" aria-live="polite">جارٍ التحقق من صلاحية المشرف...</p>
   <div id="mithaqAdminStats" class="mithaq-admin-stats"></div>
   <button id="mithaqAdminOpenMemberEditor" class="primary" type="button" hidden>✏️ إدارة وتعديل ملفات الأعضاء بالكامل</button>
@@ -2900,6 +2905,10 @@ document.querySelectorAll('[data-feature-back]').forEach(b=>b.addEventListener('
 
 
 
+
+document.getElementById('mithaqAdminGoHome')?.addEventListener('click',()=>{tabHistory.length=0;show('home',true);});
+document.getElementById('mithaqAdminGoBack')?.addEventListener('click',()=>{if(tabHistory.length)goBack();else show('home',true);});
+document.getElementById('mithaqAdminSignOut')?.addEventListener('click',()=>document.getElementById('settingsSignOut')?.click());
 function show(id,fromBack=false,verifiedAdmin=false,memberChoice=false){document.documentElement.removeAttribute('data-mithaq-initial-route');if(id==='aiAssistant'&&!verifiedAdmin){document.querySelectorAll('.tab').forEach(t=>t.classList.add('hidden'));refreshMithaqAdminAccess().then(ok=>{if(ok&&isMithaqAdmin)show('aiAssistant',fromBack,true);else show('home',true);}).catch(()=>show('home',true));return;}if(id==='members'&&!memberChoice){const current=document.querySelector('.tab:not(.hidden)');if(current&&current.id!=='home')show('home',true);const chooser=document.getElementById('memberEntryChooser');if(chooser){chooser.hidden=false;chooser.scrollIntoView({behavior:'smooth',block:'nearest'});}closeMemberDrawer();return;}if(id==='admin'&&!verifiedAdmin){document.querySelectorAll('.tab').forEach(t=>t.classList.add('hidden'));nav.forEach(b=>b.classList.remove('active'));const status=document.getElementById('mithaqAdminStatus');if(status)status.textContent='جارٍ التحقق من صلاحية المشرف...';refreshMithaqAdminAccess().then(ok=>{if(ok)show('admin',fromBack,true);else show('home',true);}).catch(()=>show('home',true));return;}const current=document.querySelector('.tab:not(.hidden)');if(!fromBack&&current&&current.id!==id)tabHistory.push(current.id);saveMithaqRoute(id);document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('hidden',t.id!==id));nav.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('[data-bottom-go]').forEach(b=>b.classList.toggle('active',b.dataset.bottomGo===id));if(id==='home'){runMithaqPageLoad('home-feed',loadMithaqHomeFeed);runMithaqPageLoad('unread-count',loadMithaqUnreadCount);}if(id==='myprofile')runMithaqPageLoad('myprofile',refreshProfileAccess);if(id==='members'){resetMemberEntry();runMithaqPageLoad('members',loadMembers);}if(id==='messages'){runMithaqPageLoad('conversations',loadConversations);runMithaqPageLoad('unread-count',loadMithaqUnreadCount);}if(id==='settings')loadMithaqBackgroundSettings();if(id==='notifications')runMithaqPageLoad('notifications',loadMithaqNotifications);if(id==='admin')runMithaqPageLoad('admin',loadMithaqAdminPanel);if(id==='siteAnalyticsPage')runMithaqPageLoad('site-analytics',loadMithaqSiteAnalytics);}
 const MITHAQ_ADMIN_CHAT_ENDPOINT='https://mithaq-ai-chat.w0000000000w00.workers.dev/admin-chat';
 const MITHAQ_ADMIN_GITHUB_ENDPOINT='https://mithaq-ai-chat.w0000000000w00.workers.dev/github-admin';
