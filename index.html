@@ -1512,6 +1512,44 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
 }
 </style>
 
+
+<style id="mithaq-profile-background-refresh">
+/* Profile background only: align the profile covers with the navy curved header in the approved preview. */
+#myprofile .member-profile-cover,
+#mithaqFullMemberProfile .mithaq-full-member-profile-hero{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:
+    radial-gradient(circle at 12% 115%,#ffffff18 0 88px,transparent 89px),
+    radial-gradient(circle at 94% -35%,#ffffff16 0 120px,transparent 121px),
+    linear-gradient(115deg,#173e62 0%,#245783 65%,#3679a9 100%)!important;
+  background-size:cover!important;
+  background-position:center!important;
+  border:1px solid #ffffff24!important;
+  border-radius:20px 20px 38px 38px!important;
+  box-shadow:0 9px 26px #173e6226!important;
+}
+#myprofile .member-profile-cover h2,
+#mithaqFullMemberProfile .mithaq-full-member-profile-hero h2{
+  color:#fff!important;
+}
+#myprofile .member-profile-cover p,
+#mithaqFullMemberProfile .mithaq-full-member-profile-hero p{
+  color:#e7f0f7!important;
+}
+#mithaqFullMemberProfile .mithaq-full-member-profile-hero:after{
+  color:#ffffff0b!important;
+}
+@media(max-width:600px){
+  #myprofile .member-profile-cover,
+  #mithaqFullMemberProfile .mithaq-full-member-profile-hero{
+    border-radius:17px 17px 30px 30px!important;
+    background-position:center!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div id="entryGate" dir="rtl">
