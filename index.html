@@ -149,6 +149,7 @@ body.authenticated .card h2{color:#246b98}
 #chatPanel{margin-top:14px}
 #chatPanel[hidden]{display:none!important}
 
+ .mithaq-admin-member-edit{width:100%;margin-top:8px;min-height:44px;border:1px solid #f0cbd5;background:#fff4f7;color:#bd3158}.mithaq-full-member-profile-header .mithaq-admin-member-edit{width:auto;margin:0 8px 0 auto;white-space:nowrap}@media(max-width:600px){.mithaq-full-member-profile-header .mithaq-admin-member-edit{font-size:12px;padding:8px 10px}}
 .mithaq-admin-home-widget{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(110deg,#edf6ff,#fff);border:1px solid #cfe4f5;border-right:4px solid #246b98;border-radius:16px;padding:16px 18px;margin:0 0 18px}
 .mithaq-admin-home-widget[hidden]{display:none!important}.mithaq-admin-home-widget>div{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:3px 8px}.mithaq-admin-home-widget>div>span{grid-row:span 2;font-size:25px}.mithaq-admin-home-widget strong{color:#1e5d91}.mithaq-admin-home-widget small{color:#718096}.mithaq-admin-home-widget button{background:#1e5d91;color:#fff;border-radius:30px;padding:11px 16px;min-height:44px}
 .mithaq-unread-badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#dc3545;color:#fff;font-size:11px;font-weight:800;line-height:1;vertical-align:middle;margin-inline-start:5px}
@@ -2794,7 +2795,7 @@ async function loadMithaqMemberRelations(action){
     status.textContent=remaining?'عدد الأعضاء: '+remaining:(action==='interest'?'قائمة اهتمامك فارغة.':'قائمة التجاهل فارغة.');
    });
   }else{actionButton.textContent='اهتمام متبادل';actionButton.disabled=true;}
-  row.append(avatar,info,actionButton);host.append(row);
+  row.append(avatar,info,actionButton);const adminEdit=makeMithaqAdminMemberEditButton(person);if(adminEdit)row.append(adminEdit);host.append(row);
  });
 }
 async function loadMithaqInterestedBy(){
@@ -2821,7 +2822,7 @@ async function loadMithaqInterestedBy(){
    if(saveError){status.textContent='تعذر تسجيل اهتمامك: '+saveError.message;interest.disabled=false;return;}
    interest.textContent='♥ تمت إضافة الاهتمام';interest.classList.add('active');
   });
-  row.append(info,interest);host.append(row);
+  row.append(info,interest);const adminEdit=makeMithaqAdminMemberEditButton(person);if(adminEdit)row.append(adminEdit);host.append(row);
  });
 }
 async function loadMithaqProfileVisitors(){
@@ -2851,7 +2852,7 @@ async function loadMithaqProfileVisitors(){
   const meta=document.createElement('small');meta.textContent=['آخر زيارة: '+new Date(event.created_at).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'})].join(' • ');
   info.append(name,meta);
   const open=document.createElement('button');open.type='button';open.className='secondary';open.textContent='عرض الملف';open.addEventListener('click',()=>showChatMemberProfile(person.id,person.display_name||'عضو ميثاق','menuFeature'));
-  row.append(avatar,info,open);host.append(row);
+  row.append(avatar,info,open);const adminEdit=makeMithaqAdminMemberEditButton(person);if(adminEdit)row.append(adminEdit);host.append(row);
  });
  status.textContent=count?'عدد الأعضاء الذين زاروا ملفك: '+count:'لا توجد زيارات متاحة للعرض حالياً.';
 }
@@ -3259,9 +3260,20 @@ async function refreshMithaqAdminAccess(){
  return allowed;
 }
 
+function makeMithaqAdminMemberEditButton(person){
+ if(!isMithaqPrimaryAdmin||!person||person.is_platform_managed===true)return null;
+ const button=document.createElement('button');button.type='button';button.className='secondary mithaq-admin-member-edit';button.textContent='✏️ تعديل الملف بالكامل';button.setAttribute('aria-label','تعديل الملف بالكامل لهذا العضو');
+ button.addEventListener('click',async event=>{event.preventDefault();event.stopPropagation();await openMithaqAdminMemberEditor(person);});
+ return button;
+}
+
 async function openMithaqAdminMemberEditor(person){
- if(!isMithaqPrimaryAdmin){alert('تعديل ملفات الأعضاء بالكامل متاح للمدير الرئيسي فقط.');return;}
+ if(!await refreshMithaqAdminAccess()||!isMithaqPrimaryAdmin){alert('تعديل ملفات الأعضاء بالكامل متاح للمدير الرئيسي فقط.');return;}
  if(!person||person.is_platform_managed===true)return;
+ const {data:freshRows,error:freshError}=await supabaseClient.rpc('mithaq_public_member_profiles_v2',{p_user_ids:[person.id]});
+ if(freshError){alert('تعذر تحميل بيانات العضو قبل التعديل: '+freshError.message);return;}
+ const fresh=freshRows?.[0];if(!fresh){alert('ملف العضو غير متاح للتعديل حالياً.');return;}
+ person={...person,...fresh,details:fresh.details||{}};
  const existing=document.getElementById('mithaqAdminFullProfileEditor');if(existing)existing.remove();
  const page=document.createElement('section');page.id='mithaqAdminFullProfileEditor';page.className='mithaq-full-member-profile';page.dir='rtl';
  const header=document.createElement('header');header.className='mithaq-full-member-profile-header';
@@ -3961,7 +3973,7 @@ function renderMithaqHomeFeed(data){
   const meta=document.createElement('p');meta.textContent=[person.age?person.age+' سنة':'',worldArabicRegionValue(person.country,person.city||person.region||'')||worldArabicCountryValue(person.country)].filter(Boolean).join(' • ')||'عضو ميثاق';
   const action=document.createElement('button');action.type='button';action.className='secondary mithaq-live-message';action.textContent='مراسلة';
   avatarWrap.style.cursor='pointer';avatarWrap.addEventListener('click',()=>showChatMemberProfile(person.id,person.display_name,'home'));action.addEventListener('click',()=>{show('messages');openChat(person.id,person.display_name||'عضو ميثاق');});
-  card.append(avatarWrap,name,meta,action);host.append(card);
+  card.append(avatarWrap,name,meta,action);const adminEdit=makeMithaqAdminMemberEditButton(person);if(adminEdit)card.append(adminEdit);host.append(card);
  });
  status.textContent=data?.length?'تظهر هنا جميع الحسابات النشطة التي وافقت على الظهور. علامة الاتصال تعكس آخر نشاط خلال 5 دقائق.':'لا يوجد أعضاء آخرون متاحون حالياً.';
 }
@@ -4102,7 +4114,7 @@ function renderMithaqMembers(){
   avatar.addEventListener('click',()=>managed?showManagedMemberProfile(person):showChatMemberProfile(person.id,person.display_name,'members'));
   name.title='اضغط لعرض الملف الشخصي';name.style.cursor='pointer';name.addEventListener('click',()=>managed?showManagedMemberProfile(person):showChatMemberProfile(person.id,person.display_name,'members'));
   card.append(avatar,nameBar);if(managedLabel)card.append(managedLabel);card.append(meta,presence,button);
-  if(!managed&&isMithaqPrimaryAdmin){const adminEdit=document.createElement('button');adminEdit.type='button';adminEdit.className='secondary';adminEdit.textContent='✏️ تعديل الملف بالكامل';adminEdit.addEventListener('click',()=>openMithaqAdminMemberEditor(person));card.append(adminEdit);}
+  const adminEdit=makeMithaqAdminMemberEditButton(person);if(adminEdit)card.append(adminEdit);
   host.append(card);
  });
  if(visiblePeople.length<people.length){
@@ -4918,6 +4930,7 @@ async function showChatMemberProfile(requestedUserId=activeChatUser,requestedNam
   if(memberError)throw memberError;
   const profile=memberRows?.[0];
   if(!profile)throw new Error('هذا الملف غير متاح للعرض حالياً.');
+  const adminEdit=makeMithaqAdminMemberEditButton(profile);if(adminEdit)header.append(adminEdit);
   supabaseClient.rpc('mithaq_record_profile_view',{p_target_id:userId}).then(({error})=>{if(error)console.warn('MITHAQ profile-view notification:',error.message);else loadMithaqNotificationCount();}).catch(error=>console.warn('MITHAQ profile-view notification:',error));
   const details=profile.details&&typeof profile.details==='object'&&!Array.isArray(profile.details)?profile.details:{};
   content.replaceChildren();
