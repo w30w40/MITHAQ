@@ -2004,6 +2004,7 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
   <div class="mithaq-admin-heading"><div><span class="member-eyebrow">MITHAQ • ADMIN</span><h2>لوحة إدارة ميثاق</h2><p class="muted">إدارة الأعضاء ومراجعة الملفات والنبذات قبل نشرها</p></div><span class="mithaq-admin-shield">🛡️</span></div>
   <p id="mithaqAdminStatus" class="notice" aria-live="polite">جارٍ التحقق من صلاحية المشرف...</p>
   <div id="mithaqAdminStats" class="mithaq-admin-stats"></div>
+  <button id="mithaqAdminOpenMemberEditor" class="primary" type="button" hidden>✏️ إدارة وتعديل ملفات الأعضاء بالكامل</button>
   <button id="mithaqOpenSiteAnalytics" class="primary" type="button" hidden>📊 إحصائيات زوار الموقع</button>
 </div>
 <div class="card mithaq-admin-card" id="mithaqManagedProfilesAdmin" hidden>
@@ -3240,6 +3241,7 @@ async function refreshMithaqAdminAccess(){
  if(aiButton)aiButton.hidden=!isMithaqPrimaryAdmin;
  const analyticsButton=document.getElementById('mithaqOpenSiteAnalytics');if(analyticsButton)analyticsButton.hidden=!isMithaqAdmin;
  if(link)link.hidden=!allowed;
+ const fullEditorButton=document.getElementById('mithaqAdminOpenMemberEditor');if(fullEditorButton)fullEditorButton.hidden=!isMithaqPrimaryAdmin;
  const homeWidget=document.getElementById('mithaqAdminHomeWidget');if(homeWidget)homeWidget.hidden=!allowed;
  if(adminError)console.error('MITHAQ admin authorization check failed:',adminError.message);
  if(moderatorError)console.error('MITHAQ moderator authorization check failed:',moderatorError.message);
@@ -3247,6 +3249,62 @@ async function refreshMithaqAdminAccess(){
  if(!allowed&&active?.id==='admin')show('home');
  return allowed;
 }
+
+async function openMithaqAdminMemberEditor(person){
+ if(!isMithaqPrimaryAdmin){alert('تعديل ملفات الأعضاء بالكامل متاح للمدير الرئيسي فقط.');return;}
+ if(!person||person.is_platform_managed===true)return;
+ const existing=document.getElementById('mithaqAdminFullProfileEditor');if(existing)existing.remove();
+ const page=document.createElement('section');page.id='mithaqAdminFullProfileEditor';page.className='mithaq-full-member-profile';page.dir='rtl';
+ const header=document.createElement('header');header.className='mithaq-full-member-profile-header';
+ const close=document.createElement('button');close.type='button';close.className='mithaq-full-member-profile-back';close.textContent='← إغلاق';close.addEventListener('click',()=>page.remove());
+ const title=document.createElement('strong');title.textContent='تعديل الملف بالكامل — '+(person.display_name||'عضو ميثاق');header.append(close,title);
+ const content=document.createElement('div');content.className='mithaq-full-member-profile-content';
+ const intro=document.createElement('p');intro.className='notice';intro.textContent='هذه الأداة خاصة بالمدير الرئيسي. تعدّل بيانات العضو المحدد فقط، وتحافظ على الحقول الأخرى غير الظاهرة.';content.append(intro);
+ const form=document.createElement('form');form.className='mithaq-admin-full-profile-form';
+ const original={...(person.details||{})};const fields=[
+  ['username','الاسم الظاهر'],['gender','الجنس'],['age','العمر'],['nationality','الجنسية'],['country','الدولة'],['city','المنطقة / المدينة'],['height','الطول'],['weight','الوزن'],['marriage_type','نوع الزواج'],['family_status','الحالة الاجتماعية'],['children','الأبناء'],['skin_color','لون البشرة'],['body_build','بنية الجسم'],['religiosity','التدين'],['prayer','الصلاة'],['smoking','التدخين'],['covering','الحجاب / اللحية'],['education','المؤهل الدراسي'],['financial_status','الوضع المادي'],['work_field','مجال العمل'],['work','العمل'],['monthly_income','الدخل الشهري'],['health','الحالة الصحية'],['partner_preferences','مواصفات الشريك'],['about','النبذة']
+ ];
+ const controls={};
+ fields.forEach(([key,label])=>{
+  const wrap=document.createElement('label');wrap.className='field';wrap.textContent=label;
+  const control=document.createElement(['about','partner_preferences'].includes(key)?'textarea':'input');
+  control.name=key;control.value=String(key==='username'?(original.username||person.display_name||''):key==='country'?(original.country||person.country||''):key==='city'?(original.city||person.region||''):key==='marriage_type'?(person.marriage_type||original.marriage_type||''):key==='about'?(original.about||person.life_text||''):(original[key]??''));
+  if(control.tagName==='TEXTAREA'){control.rows=key==='about'?4:3;control.maxLength=5000;}
+  else{control.type='text';control.maxLength=key==='age'?3:500;control.inputMode=['age','height','weight','monthly_income'].includes(key)?'decimal':'text';}
+  controls[key]=control;wrap.append(control);form.append(wrap);
+ });
+ const status=document.createElement('p');status.className='notice';status.setAttribute('aria-live','polite');
+ const actions=document.createElement('div');actions.className='row';
+ const save=document.createElement('button');save.type='submit';save.className='primary';save.textContent='حفظ التعديلات';
+ const cancel=document.createElement('button');cancel.type='button';cancel.className='secondary';cancel.textContent='إلغاء';cancel.addEventListener('click',()=>page.remove());
+ actions.append(save,cancel);form.append(actions,status);content.append(form);page.append(header,content);document.body.append(page);
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();if(!isMithaqPrimaryAdmin){status.textContent='انتهت صلاحية صلاحية المدير الرئيسي.';return;}
+  save.disabled=true;status.textContent='جارٍ حفظ الملف...';
+  try{
+   const next={...original};
+   fields.forEach(([key])=>{const value=controls[key].value.trim();if(value==='')delete next[key];else next[key]=value;});
+   const displayName=controls.username.value.trim()||person.display_name||'عضو ميثاق';
+   const country=controls.country.value.trim();const region=controls.city.value.trim();const marriage=controls.marriage_type.value.trim();
+   next.username=displayName;next.country=country;next.city=region;next.marriage_type=marriage;next.about=controls.about.value;
+   const {error}=await supabaseClient.rpc('mithaq_admin_update_member_full_profile',{p_member_id:person.id,p_display_name:displayName,p_country:country,p_region:region,p_marriage_type:marriage,p_life_text:controls.about.value,p_details:next});
+   if(error)throw error;
+   person.display_name=displayName;person.country=country;person.region=region;person.marriage_type=marriage;person.life_text=controls.about.value;person.details=next;
+   const cached=mithaqMemberCache.find(item=>item.id===person.id);if(cached)Object.assign(cached,person);
+   try{const {data:{session}}=await supabaseClient.auth.getSession();if(session)sessionStorage.setItem('mithaq-members-cache-v1-'+session.user.id,JSON.stringify(mithaqMemberCache));}catch(_){}
+   renderMithaqMembers();status.textContent='تم حفظ تعديلات الملف بنجاح.';save.disabled=false;
+   setTimeout(()=>page.remove(),700);
+  }catch(error){status.textContent='تعذر حفظ التعديلات: '+(error.message||'خطأ غير معروف');save.disabled=false;}
+ });
+}
+document.getElementById('mithaqAdminOpenMemberEditor')?.addEventListener('click',async()=>{
+ if(!await refreshMithaqAdminAccess()||!isMithaqPrimaryAdmin){alert('هذه الميزة للمدير الرئيسي فقط.');return;}
+ show('members');const results=document.getElementById('mithaqMemberResults'),grid=document.getElementById('membersGrid'),status=document.getElementById('membersStatus');
+ if(results)results.hidden=false;if(grid)grid.hidden=false;if(status)status.hidden=false;
+ if(!mithaqMemberCache.length)await loadMembers();
+ document.getElementById('mithaqMemberSearch')?.focus();
+});
+
 async function loadMithaqSiteAnalytics(){
  const status=document.getElementById('mithaqAnalyticsStatus'),host=document.getElementById('mithaqAnalyticsStats');if(!status||!host)return;
  const allowed=await refreshMithaqAdminAccess();if(!allowed||!isMithaqAdmin){status.textContent='هذه الصفحة مخصصة للمشرف الرئيسي فقط.';host.replaceChildren();show('home',true);return;}
@@ -4021,7 +4079,9 @@ function renderMithaqMembers(){
   avatar.title='عرض الملف الشخصي';avatar.style.cursor='pointer';
   avatar.addEventListener('click',()=>managed?showManagedMemberProfile(person):showChatMemberProfile(person.id,person.display_name,'members'));
   name.title='اضغط لعرض الملف الشخصي';name.style.cursor='pointer';name.addEventListener('click',()=>managed?showManagedMemberProfile(person):showChatMemberProfile(person.id,person.display_name,'members'));
-  card.append(avatar,nameBar);if(managedLabel)card.append(managedLabel);card.append(meta,presence,button);host.append(card);
+  card.append(avatar,nameBar);if(managedLabel)card.append(managedLabel);card.append(meta,presence,button);
+  if(!managed&&isMithaqPrimaryAdmin){const adminEdit=document.createElement('button');adminEdit.type='button';adminEdit.className='secondary';adminEdit.textContent='✏️ تعديل الملف بالكامل';adminEdit.addEventListener('click',()=>openMithaqAdminMemberEditor(person));card.append(adminEdit);}
+  host.append(card);
  });
  if(visiblePeople.length<people.length){
   const more=document.createElement('button');more.type='button';more.className='mithaq-load-more-members';
