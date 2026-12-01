@@ -3606,6 +3606,13 @@ async function refreshProfileAccess(){
  const registrationMeta={};
  registrationKeys.forEach(key=>{if(authMeta[key]!==undefined&&authMeta[key]!==null&&String(authMeta[key]).trim()!=='')registrationMeta[key]=authMeta[key];});
  const meta={...registrationMeta,...savedDetails};
+ // توحيد أسماء المفاتيح القديمة إلى مفاتيح عبدالله المرجعية عند القراءة والتحرير، دون حذف الأصل.
+ [...MITHAQ_PROFILE_SCHEMA.basic,...MITHAQ_PROFILE_SCHEMA.personal,...MITHAQ_PROFILE_SCHEMA.relationship].forEach(field=>{
+  if(meta[field.key]===undefined||meta[field.key]===null||String(meta[field.key]).trim()===''){
+   const legacy=(field.aliases||[]).map(key=>meta[key]).find(value=>value!==undefined&&value!==null&&String(value).trim()!=='');
+   if(legacy!==undefined)meta[field.key]=legacy;
+  }
+ });
  // Repair older accounts where Auth still has registration data but the private row is empty/incomplete.
  const missingRegistrationKeys=Object.keys(registrationMeta).filter(key=>savedDetails[key]===undefined||savedDetails[key]===null||String(savedDetails[key]).trim()==='');
  if(missingRegistrationKeys.length&&!privateError){
