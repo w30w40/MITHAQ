@@ -3541,6 +3541,50 @@ document.getElementById('mithaqSubscriptionActivate')?.addEventListener('click',
 });
 document.getElementById('mithaqAdminReload').addEventListener('click',loadMithaqAdminPanel);
 
+// مصدر واحد لترتيب وحقول ملف عبدالله المرجعي في التسجيل والتحرير والعرض.
+const MITHAQ_PROFILE_SCHEMA={
+ basic:[
+  {key:'nationality',label:'الجنسية'},
+  {key:'country',label:'الإقامة'},
+  {key:'city',label:'المنطقة'},
+  {key:'age',label:'العمر'},
+  {key:'height',label:'الطول'},
+  {key:'weight',label:'الوزن'},
+  {key:'marriage_type',label:'نوع الزواج'}
+ ],
+ personal:[
+  {key:'gender',label:'الجنس'},
+  {key:'family_status',label:'الحالة العائلية',aliases:['marital_status']},
+  {key:'children',label:'عدد الأطفال'},
+  {key:'skin_color',label:'لون البشرة'},
+  {key:'body_build',label:'بنية الجسم'},
+  {key:'religiosity',label:'التدين'},
+  {key:'prayer',label:'الصلاة'},
+  {key:'smoking',label:'التدخين'},
+  {key:'covering',label:'covering'},
+  {key:'education',label:'المستوى التعليمي'},
+  {key:'financial_status',label:'الوضع المادي'},
+  {key:'work_field',label:'مجال العمل'},
+  {key:'work',label:'الوظيفة',aliases:['job']},
+  {key:'monthly_income',label:'الدخل الشهري',aliases:['salary']},
+  {key:'health',label:'الحالة الصحية'}
+ ],
+ relationship:[
+  {key:'partner_preferences',label:'مواصفات شريك الحياة'},
+  {key:'about',label:'نبذة عني',aliases:['life_text']}
+ ]
+};
+function mithaqProfileValue(source,field){
+ const row=typeof field==='string'?{key:field}:field;
+ if(!row||!source)return '';
+ const keys=[row.key,...(row.aliases||[])];
+ for(const key of keys){const value=source[key];if(value!==undefined&&value!==null&&String(value).trim()!=='')return value;}
+ return '';
+}
+function mithaqProfileLabel(field,gender){
+ if(field.key==='covering')return ['wife','female','أنثى','امرأة','انثى'].includes(String(gender||'').trim().toLowerCase())?'الحجاب':'اللحية';
+ return field.label;
+}
 async function refreshProfileAccess(){
  const gate=document.getElementById('profileGate'),form=document.getElementById('myProfileForm');
  const details=document.getElementById('myProfileDetails'),about=document.getElementById('myProfileAbout');
@@ -3585,11 +3629,8 @@ async function refreshProfileAccess(){
  meta.nationality=worldArabicCountryValue(meta.nationality);
  if(meta.city)meta.city=worldArabicRegionValue(meta.country,meta.city);
  const profileFields=[
-  ['الجنسية',meta.nationality],['الإقامة',meta.country],['المنطقة',meta.city],['العمر',meta.age],['الطول',meta.height],['الوزن',meta.weight],
-  ['الجنس',meta.gender],['نوع الزواج',meta.marriage_type],['الحالة العائلية',meta.family_status],['عدد الأطفال',meta.children],
-  ['لون البشرة',meta.skin_color],['بنية الجسم',meta.body_build],
-  ['التدين',meta.religiosity],['الصلاة',meta.prayer],['التدخين',meta.smoking],[String(meta.gender||'wife')==='wife'?'الحجاب':'اللحية',meta.covering],
-  ['المستوى التعليمي',meta.education],['الوضع المادي',meta.financial_status],['مجال العمل',meta.work_field],['الوظيفة',meta.work],['الدخل الشهري',meta.monthly_income],['الحالة الصحية',meta.health]
+  ...MITHAQ_PROFILE_SCHEMA.basic.map(field=>[mithaqProfileLabel(field,meta.gender),mithaqProfileValue(meta,field)]),
+  ...MITHAQ_PROFILE_SCHEMA.personal.map(field=>[mithaqProfileLabel(field,meta.gender),mithaqProfileValue(meta,field)])
  ];
  details.replaceChildren();let count=0;
  profileFields.forEach(([label,value])=>{if(value!==undefined&&value!==null&&String(value).trim()!==''){const item=document.createElement('div');item.className='member-detail-item';const name=document.createElement('span');name.textContent=label;const val=document.createElement('strong');val.textContent=label==='الجنس'?(value==='wife'?'أنثى':value==='husband'?'ذكر':String(value)):String(value);item.append(name,val);details.append(item);count++;}});
@@ -3622,7 +3663,7 @@ async function refreshProfileAccess(){
  const addProfileSelect=(select,choices,value)=>{select.replaceChildren(new Option('اختر',''));const seen=new Set();choices.forEach(([v,label])=>{const key=String(v);if(seen.has(key))return;seen.add(key);select.append(new Option(label,key));});if(value&&!seen.has(String(value)))select.append(new Option(String(value),String(value)));select.value=value??'';};
  const nationalityEditor=document.getElementById('edit_nationality');addProfileSelect(nationalityEditor,choiceMap.nationality,meta.nationality??'');
  const rangeChoices=(start,end)=>Array.from({length:end-start+1},(_,i)=>[String(start+i),String(start+i)]);
- const extraFields=[['age','العمر'],['height','الطول (سم)'],['weight','الوزن (كغ)'],['gender','الجنس'],['family_status','الحالة الاجتماعية'],['children','عدد الأطفال'],['skin_color','لون البشرة'],['body_build','بنية الجسم'],['religiosity','التدين'],['prayer','الصلاة'],['smoking','التدخين'],['covering',String(meta.gender||'wife')==='wife'?'الحجاب':'اللحية'],['education','المستوى التعليمي'],['financial_status','الوضع المادي'],['work_field','مجال العمل'],['work','الوظيفة'],['monthly_income','الدخل الشهري'],['health','الحالة الصحية']];
+ const extraFields=MITHAQ_PROFILE_SCHEMA.personal.map(field=>[field.key,mithaqProfileLabel(field,meta.gender)]);
  extraFields.forEach(([key,label])=>{
   const wrap=document.createElement('div');wrap.className='field';
   const caption=document.createElement('label');caption.textContent=label;caption.htmlFor='edit_'+key;
@@ -4050,7 +4091,7 @@ function showManagedMemberProfile(person){
   finally{aiInput.disabled=false;aiSend.disabled=false;aiInput.focus();}
  });
  const details=person.details||{};
- const fields=[['الجنسية',details.nationality||'غير محدد'],['الإقامة',worldArabicCountryValue(person.country||details.country)||'غير محدد'],['المنطقة',worldArabicRegionValue(person.country||details.country,person.region||details.city||'')||'غير محدد'],['العمر',details.age?details.age+' سنة':'غير محدد'],['الطول',details.height||'غير محدد'],['الوزن',details.weight||'غير محدد'],['نوع الزواج',person.marriage_type||details.marriage_type||'غير محدد'],['الجنس',details.gender||'غير محدد'],['الحالة الاجتماعية',details.marital_status||details.family_status||'غير محدد'],['التعليم',details.education||'غير محدد'],['العمل',details.job||details.work||'غير محدد'],['الأطفال',details.children||'غير محدد']];
+ const fields=[...MITHAQ_PROFILE_SCHEMA.basic,...MITHAQ_PROFILE_SCHEMA.personal].map(field=>{let value=mithaqProfileValue(details,field);if(field.key==='country')value=worldArabicCountryValue(person.country||value);if(field.key==='city')value=worldArabicRegionValue(person.country||details.country,person.region||value||'');if(field.key==='marriage_type')value=person.marriage_type||value;return [mithaqProfileLabel(field,details.gender),value||'غير محدد'];});
  const card=document.createElement('section');card.className='mithaq-profile-meta';
  const title=document.createElement('h3');title.textContent='معلومات الملف';card.append(title);
  fields.forEach(([labelText,value])=>{const row=document.createElement('div');row.className='mithaq-profile-meta-row';const l=document.createElement('span');l.textContent=labelText;const v=document.createElement('strong');v.textContent=value;row.append(l,v);card.append(row);});
@@ -4819,7 +4860,7 @@ async function showChatMemberProfile(requestedUserId=activeChatUser,requestedNam
   if(page.isConnected===false)return;
   applyMithaqBackgroundToAvatar(avatar,memberBackground);
   enableMithaqAvatarBackgroundViewer(avatar,userId,memberBackground);
-  const basicCard=document.createElement('section');basicCard.className='mithaq-profile-meta';const basicTitle=document.createElement('h3');basicTitle.textContent='المعلومات الأساسية';basicCard.append(basicTitle);[['الجنسية',details.nationality],['الإقامة',worldArabicCountryValue(profile.country||details.country)],['المنطقة',worldArabicRegionValue(profile.country||details.country,profile.region||details.city||'')],['العمر',details.age],['الطول',details.height],['الوزن',details.weight],['نوع الزواج',profile.marriage_type||details.marriage_type]].forEach(([label,value])=>{if(value===undefined||value===null||String(value).trim()==='')return;const line=document.createElement('div');line.className='mithaq-profile-meta-row';const key=document.createElement('span');key.textContent=label;const val=document.createElement('strong');val.textContent=String(value);line.append(key,val);basicCard.append(line);});content.append(basicCard);
+  const basicCard=document.createElement('section');basicCard.className='mithaq-profile-meta';const basicTitle=document.createElement('h3');basicTitle.textContent='المعلومات الأساسية';basicCard.append(basicTitle);MITHAQ_PROFILE_SCHEMA.basic.forEach(field=>{let value=mithaqProfileValue(details,field);if(field.key==='country')value=worldArabicCountryValue(profile.country||value);if(field.key==='city')value=worldArabicRegionValue(profile.country||details.country,profile.region||value||'');if(field.key==='marriage_type')value=profile.marriage_type||value;if(value===undefined||value===null||String(value).trim()==='')return;const line=document.createElement('div');line.className='mithaq-profile-meta-row';const key=document.createElement('span');key.textContent=mithaqProfileLabel(field,details.gender);const val=document.createElement('strong');val.textContent=String(value);line.append(key,val);basicCard.append(line);});content.append(basicCard);
   const actionsPanel=document.createElement('section');actionsPanel.className='mithaq-profile-actions-panel';
   const actionStatus=document.createElement('p');actionStatus.className='mithaq-profile-action-status';actionStatus.setAttribute('aria-live','polite');
   const makeProfileActionIcon=(kind)=>{
@@ -4903,30 +4944,14 @@ async function showChatMemberProfile(requestedUserId=activeChatUser,requestedNam
    section.append(grid);content.append(section);
   };
   // One canonical public profile schema, matching the member-owned profile fields.
-  const publicProfileFields=[
-   ['gender','الجنس',details.gender],
-   ['marital_status','الحالة العائلية',details.marital_status||details.family_status],
-   ['children','عدد الأطفال',details.children],
-   ['skin_color','لون البشرة',details.skin_color],
-   ['body_build','بنية الجسم',details.body_build],
-   ['religiosity','التدين',details.religiosity],
-   ['prayer','الصلاة',details.prayer],
-   ['smoking','التدخين',details.smoking],
-   ['covering',(['wife','female','أنثى','امرأة','انثى'].includes(String(details.gender||'').trim().toLowerCase())?'الحجاب':'اللحية'),details.covering],
-   ['education','المستوى التعليمي',details.education],
-   ['financial_status','الوضع المادي',details.financial_status],
-   ['work_field','مجال العمل',details.work_field],
-   ['job','الوظيفة',details.job||details.work],
-   ['salary','الدخل الشهري',details.salary||details.monthly_income],
-   ['health','الحالة الصحية',details.health]
-  ];
+  const publicProfileFields=MITHAQ_PROFILE_SCHEMA.personal.map(field=>[field.key,mithaqProfileLabel(field,details.gender),mithaqProfileValue(details,field)]);
   const detailEntries=publicProfileFields.map(([key,label,value])=>{
    if(value===undefined||value===null||String(value).trim()==='')return null;
    if(key==='gender')value=({'wife':'أنثى','female':'أنثى','husband':'ذكر','male':'ذكر'}[String(value).toLowerCase()]||value);
    return [label,value];
   }).filter(Boolean);
   addSection('المواصفات الشخصية',detailEntries);
-  addSection('مواصفات شريك الحياة والنبذة',[[ 'مواصفات شريك الحياة',details?.partner_preferences ],['نبذة عني',profile?.life_text]]);
+  addSection('مواصفات شريك الحياة والنبذة',MITHAQ_PROFILE_SCHEMA.relationship.map(field=>[mithaqProfileLabel(field,details.gender),mithaqProfileValue({...details,about:profile?.life_text||mithaqProfileValue(details,'about')},field)]));
   if(content.childElementCount<=1){const empty=document.createElement('p');empty.className='muted';empty.textContent='لا توجد مواصفات إضافية منشورة لهذا العضو حالياً.';content.append(empty);}
  }catch(error){
   if(page.isConnected!==false){content.replaceChildren();const message=document.createElement('p');message.className='notice';message.textContent='تعذر تحميل الملف الشخصي: '+(error?.message||'حاول مرة أخرى');content.append(message);}
