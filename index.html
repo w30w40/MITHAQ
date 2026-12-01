@@ -497,8 +497,7 @@ body.authenticated nav button:nth-child(4n),body.authenticated .member-drawer bu
     align-items: flex-start;
     gap: 6px;
   }
-  #myprofile #profileEditView form,
-  #myprofile #profileEditView .field,
+  #myprofile #profileEditView form,  #myprofile #profileEditView .field,
   #myprofile #profileEditView input,
   #myprofile #profileEditView select,
   #myprofile #profileEditView textarea {
@@ -997,8 +996,7 @@ button.secondary,.secondary{
 .member-info-card{background:#fff0f5!important;color:#704b5c!important}
 .member-info-card strong{color:#bd1452!important}
 .member-topbar,body.authenticated header{
- background:linear-gradient(110deg,#c51155,#ec1764 65%,#f47da5)!important;
-}
+ background:linear-gradient(110deg,#c51155,#ec1764 65%,#f47da5)!important;}
 .member-language{background:#fff!important;color:#c2185b!important;border:1px solid #f4c1d2!important}
 .member-brand,.member-menu-button{color:#fff!important}
 .member-mark{color:#fff!important;text-shadow:-8px 2px #a70d49!important}
@@ -1497,8 +1495,7 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
 #mithaqFullMemberProfile .mithaq-profile-action-button.active{color:#c45a7a!important}
 #mithaqFullMemberProfile .mithaq-profile-action-button:disabled{opacity:.55!important}
 #mithaqFullMemberProfile .mithaq-profile-actions-fixed>.mithaq-profile-interest-choice,
-#mithaqFullMemberProfile .mithaq-profile-actions-fixed>.mithaq-profile-report-form,
-#mithaqFullMemberProfile .mithaq-profile-actions-fixed>.mithaq-profile-action-status{grid-column:1/-1!important}
+#mithaqFullMemberProfile .mithaq-profile-actions-fixed>.mithaq-profile-report-form,#mithaqFullMemberProfile .mithaq-profile-actions-fixed>.mithaq-profile-action-status{grid-column:1/-1!important}
 @media(max-width:380px){
  #mithaqFullMemberProfile .mithaq-profile-actions-fixed{padding-left:2px!important;padding-right:2px!important}
  #mithaqFullMemberProfile .mithaq-profile-actions-fixed>.mithaq-profile-action-button{font-size:9px!important}
@@ -1997,8 +1994,7 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
 <div class="field"><label for="profileLifeText">نبذة عني</label><textarea id="profileLifeText" placeholder="اكتب نبذة عن نفسك بحرية"></textarea></div>
 <div class="field"><label for="profilePartnerPreferences">مواصفات شريك الحياة</label><textarea id="profilePartnerPreferences" data-profile-key="partner_preferences" maxlength="2000" placeholder="اكتب مواصفات شريك الحياة الذي تبحث عنه"></textarea></div>
 <p class="muted">يمكنك تعديل النبذة ومواصفات شريك الحياة وحفظهما في أي وقت. بعد الحفظ تظهران لجميع الأعضاء.</p>
-<div class="row" style="margin-top:14px"><button class="primary" id="saveProfile" type="submit">حفظ التعديلات</button><button class="secondary" id="cancelProfileEdit" type="button">إلغاء</button></div>
-</form><p id="profileStatus" class="auth-status" aria-live="polite"></p>
+<div class="row" style="margin-top:14px"><button class="primary" id="saveProfile" type="submit">حفظ التعديلات</button><button class="secondary" id="cancelProfileEdit" type="button">إلغاء</button></div></form><p id="profileStatus" class="auth-status" aria-live="polite"></p>
 </div>
 </section>
 
@@ -2497,8 +2493,7 @@ function renderMithaqPremiumContactAdminRows(rows){
    if(error){document.getElementById('mithaqPremiumContactsAdminStatus').textContent='تعذر تغيير الحالة: '+error.message;toggle.disabled=false;return;}
    await loadMithaqPremiumContactsAdmin();
   });
-  const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='حذف';
-  remove.addEventListener('click',async()=>{
+  const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='حذف';  remove.addEventListener('click',async()=>{
    if(!confirm('هل تريد حذف رقم التواصل هذا؟'))return;
    remove.disabled=true;const {error}=await supabaseClient.rpc('mithaq_manage_premium_contact',{p_action:'delete',p_id:contact.id});
    if(error){document.getElementById('mithaqPremiumContactsAdminStatus').textContent='تعذر حذف الرقم: '+error.message;remove.disabled=false;return;}
@@ -2997,8 +2992,7 @@ function initMithaqAdminChat(){
      item.kind='text';item.text=(await file.text()).slice(0,30000);
     }
     attachments.push(item);
-   }
-   const attachmentLabel=attachments.length?'\\n[مرفقات: '+attachments.map(a=>a.name+' ('+a.kind+')').join('، ')+']':'';
+   }   const attachmentLabel=attachments.length?'\\n[مرفقات: '+attachments.map(a=>a.name+' ('+a.kind+')').join('، ')+']':'';
    mithaqAdminChatHistory.push({role:'user',content:(message||'راجع المرفقات')+attachmentLabel});saveMithaqAdminChatHistory();renderMithaqAdminChat();input.value='';status.textContent='يفكر مساعد ميثاق...';
    let payload;
    const command=message.match(/^نفذ\s*:\s*(\{[\s\S]*\})$/);
@@ -3497,8 +3491,7 @@ async function loadMithaqPremiumSubscriptionsAdmin(){
  status.textContent='جارٍ تحميل العضويات...';host.replaceChildren();
  const [{data:subscriptions,error:subscriptionError},{data:members,error:memberError}]=await Promise.all([
   supabaseClient.rpc('mithaq_admin_list_subscriptions'),
-  supabaseClient.rpc('mithaq_admin_manageable_members')
- ]);
+  supabaseClient.rpc('mithaq_admin_manageable_members') ]);
  if(subscriptionError||memberError){status.textContent='تعذر تحميل العضويات: '+(subscriptionError?.message||memberError?.message);return;}
  select.replaceChildren();
  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='اختر العضو';select.append(placeholder);
@@ -3997,8 +3990,7 @@ function showManagedMemberProfile(person){
  page.id='mithaqFullMemberProfile';
  page.className='mithaq-full-member-profile';
  page.setAttribute('dir','rtl');
- page.setAttribute('aria-label','ملف افتراضي تحت إدارة ميثاق');
- const header=document.createElement('header');
+ page.setAttribute('aria-label','ملف افتراضي تحت إدارة ميثاق'); const header=document.createElement('header');
  header.className='mithaq-full-member-profile-header';
  const back=document.createElement('button');
  back.type='button';back.className='mithaq-full-member-profile-back';back.textContent='← رجوع للأعضاء';
@@ -4497,8 +4489,7 @@ async function loadMithaqBackgroundSettings(){
   const x=document.getElementById('mithaqBackgroundPositionX');
   const y=document.getElementById('mithaqBackgroundPositionY');
   if(fit)fit.value=background?.background_fit==='contain'?'contain':'cover';
-  if(x)x.value=String(background?.background_position_x??50);
-  if(y)y.value=String(background?.background_position_y??50);
+  if(x)x.value=String(background?.background_position_x??50);  if(y)y.value=String(background?.background_position_y??50);
   if(activate)activate.disabled=!mithaqBackgroundPendingFile&&(!background?.object_path||background.storageMissing);
   if(disable)disable.disabled=!background?.is_enabled;
   if(del)del.disabled=!background?.object_path;
@@ -4911,10 +4902,31 @@ async function showChatMemberProfile(requestedUserId=activeChatUser,requestedNam
    rows.forEach(([label,value])=>{const item=document.createElement('div');item.className='mithaq-full-member-profile-item';const key=document.createElement('small');key.textContent=label;const val=document.createElement('p');val.textContent=formatValue(value);item.append(key,val);grid.append(item);});
    section.append(grid);content.append(section);
   };
-  const publicProfileOrder=['gender','marital_status','family_status','children','education','occupation','job','work','work_field','workplace','job_title','financial_status','salary','monthly_income','health','smoking','covering','prayer','religiosity','body_build','skin_color','origin','partner_preferences'];
-  const detailEntries=publicProfileOrder.flatMap(key=>{if(!(key in details))return [];const value=details[key];const label=labels[key]||key;if(key==='gender')return [[label,({'wife':'أنثى','female':'أنثى','husband':'ذكر','male':'ذكر'}[String(value).toLowerCase()]||value)]];return [[label,value]];});
+  // One canonical public profile schema, matching the member-owned profile fields.
+  const publicProfileFields=[
+   ['gender','الجنس',details.gender],
+   ['marital_status','الحالة العائلية',details.marital_status||details.family_status],
+   ['children','عدد الأطفال',details.children],
+   ['skin_color','لون البشرة',details.skin_color],
+   ['body_build','بنية الجسم',details.body_build],
+   ['religiosity','التدين',details.religiosity],
+   ['prayer','الصلاة',details.prayer],
+   ['smoking','التدخين',details.smoking],
+   ['covering',(['wife','female','أنثى','امرأة','انثى'].includes(String(details.gender||'').trim().toLowerCase())?'الحجاب':'اللحية'),details.covering],
+   ['education','المستوى التعليمي',details.education],
+   ['financial_status','الوضع المادي',details.financial_status],
+   ['work_field','مجال العمل',details.work_field],
+   ['job','الوظيفة',details.job||details.work],
+   ['salary','الدخل الشهري',details.salary||details.monthly_income],
+   ['health','الحالة الصحية',details.health]
+  ];
+  const detailEntries=publicProfileFields.map(([key,label,value])=>{
+   if(value===undefined||value===null||String(value).trim()==='')return null;
+   if(key==='gender')value=({'wife':'أنثى','female':'أنثى','husband':'ذكر','male':'ذكر'}[String(value).toLowerCase()]||value);
+   return [label,value];
+  }).filter(Boolean);
   addSection('المواصفات الشخصية',detailEntries);
-  addSection('مواصفات الشريك المطلوب ونبذة عن العضو',[[ 'مواصفات الشريك المطلوب',details?.partner_preferences ],['نبذة',profile?.life_text]]);
+  addSection('مواصفات شريك الحياة والنبذة',[[ 'مواصفات شريك الحياة',details?.partner_preferences ],['نبذة عني',profile?.life_text]]);
   if(content.childElementCount<=1){const empty=document.createElement('p');empty.className='muted';empty.textContent='لا توجد مواصفات إضافية منشورة لهذا العضو حالياً.';content.append(empty);}
  }catch(error){
   if(page.isConnected!==false){content.replaceChildren();const message=document.createElement('p');message.className='notice';message.textContent='تعذر تحميل الملف الشخصي: '+(error?.message||'حاول مرة أخرى');content.append(message);}
@@ -4997,8 +5009,7 @@ document.getElementById('mithaqChatMenu').addEventListener('click',async e=>{
    const field=action==='favorite'?'favorite':action==='mute'?'muted':'shortcut';
    const p=mithaqShowChatSheet(action==='favorite'?'المفضلة':action==='mute'?'كتم الإشعارات':'اختصار المحادثة',action==='favorite'?'أضف هذه المحادثة إلى قائمة المفضلة.':action==='mute'?'أوقف تنبيهات هذه المحادثة على حسابك.':'احفظ المحادثة ضمن اختصاراتك.');
    make(p,'تأكيد',async()=>{const {data:pref,error:prefError}=await supabaseClient.from('mithaq_chat_preferences').select('favorite,muted,shortcut').eq('user_id',currentUserId).eq('peer_id',activeChatUser).maybeSingle();if(prefError)throw prefError;const next=!pref?.[field];await mithaqChatPreference(field,next);status.textContent=action==='favorite'?(next?'أضيفت للمفضلة.':'أزيلت من المفضلة.'):action==='mute'?(next?'تم كتم المحادثة.':'تم إلغاء كتم المحادثة.'):(next?'تم حفظ الاختصار.':'تم حذف الاختصار.');p.hidden=true;},true);
-   make(p,'إلغاء',()=>p.hidden=true);
-  }else if(action==='pinConversation'||action==='archive'){
+   make(p,'إلغاء',()=>p.hidden=true);  }else if(action==='pinConversation'||action==='archive'){
    const field=action==='pinConversation'?'pinned':'archived';
    const p=mithaqShowChatSheet(action==='pinConversation'?'تثبيت المحادثة':'أرشفة المحادثة',action==='pinConversation'?'ستبقى المحادثة في أعلى قائمتك.':'ستختفي المحادثة من القائمة الرئيسية ويمكنك فتحها من الأرشيف.');
    make(p,'تأكيد',async()=>{const {data:pref,error:prefError}=await supabaseClient.from('mithaq_chat_preferences').select('archived,pinned').eq('user_id',currentUserId).eq('peer_id',activeChatUser).maybeSingle();if(prefError)throw prefError;const next=!pref?.[field];await mithaqChatInboxPreference(field,next);status.textContent=action==='pinConversation'?(next?'تم تثبيت المحادثة.':'تم إلغاء تثبيت المحادثة.'):(next?'تمت أرشفة المحادثة دون حذف الرسائل.':'تمت استعادة المحادثة من الأرشيف.');p.hidden=true;if(action==='archive'){if(mithaqTypingTimer){clearTimeout(mithaqTypingTimer);mithaqTypingTimer=null;}mithaqTypingActive=false;if(!next){mithaqInboxFilter='all';document.querySelectorAll('[data-inbox-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.inboxFilter==='all')));}if(activeChatChannel){await supabaseClient.removeChannel(activeChatChannel);activeChatChannel=null;}activeChatUser=null;document.getElementById('chatPanel').hidden=true;document.getElementById('conversationList').hidden=false;document.body.classList.remove('mithaq-chat-open');clearMithaqChatBackground();await loadConversations();}},true);
@@ -5497,8 +5508,7 @@ async function mithaqStartVoiceRecording(){
   mithaqRecorder.start(150);mithaqVoicePanel();mithaqVoiceStartClock();mithaqVoiceStartVisualizer(stream);
   const b=document.getElementById('chatRecordButton');b.classList.add('recording');b.textContent='●';b.setAttribute('aria-label','جارٍ تسجيل الرسالة الصوتية');
   if(mithaqVoiceLocked)mithaqVoiceSetLockedUI();
-  document.getElementById('messageStatus').textContent='جارٍ التسجيل… ارفع إصبعك للإرسال أو اسحب للأعلى للقفل.';
-  return true;
+  document.getElementById('messageStatus').textContent='جارٍ التسجيل… ارفع إصبعك للإرسال أو اسحب للأعلى للقفل.';  return true;
  }catch(err){mithaqVoiceStopVisualizer();mithaqRecordStream?.getTracks().forEach(t=>t.stop());mithaqRecordStream=null;document.getElementById('messageStatus').textContent=err?.name==='NotAllowedError'?'لم تسمح بإذن استخدام الميكروفون.':'تعذر تشغيل الميكروفون. تحقق من إذن المتصفح.';console.warn(err);return false;}
  finally{mithaqVoiceStarting=false;}
 }
