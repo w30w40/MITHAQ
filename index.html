@@ -1742,6 +1742,8 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
     font-size:11px!important;
   }
 }
+
+.username-feedback{margin:-18px 0 28px;padding:10px 14px;border-radius:12px;font-size:15px;font-weight:650;line-height:1.7}.username-feedback[hidden]{display:none!important}.username-feedback.pending{display:block;background:#eef5fb;color:#315b7c}.username-feedback.error{display:block;background:#fff0f1;color:#b4233b}.username-feedback.success{display:block;background:#eaf8ef;color:#187344}
 </style>
 
 </head>
@@ -1766,8 +1768,8 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
       <form id="entryCreateForm" novalidate>
         <section class="wizard-panel" data-step-panel="1">
           <h2>معلومات تسجيل الدخول</h2>
-          <label>اسم المستخدم <b class="required-star">*</b><input id="entryUsername" type="text" maxlength="14" required autocomplete="username" placeholder="أدخل اسم المستخدم الخاص بك"></label>
-          <div class="field-help"><strong>اسم المستخدم:</strong><ul><li>يجب ألا يتجاوز 14 حرفاً</li><li>يجب أن يكون فريداً وغير مستخدم من حساب آخر</li><li>يجب أن يكون محترماً ولا يتضمن إساءة أو ألفاظاً غير لائقة</li><li>سيظهر للأعضاء</li></ul></div>
+          <label>اسم المستخدم <b class="required-star">*</b><input id="entryUsername" type="text" maxlength="50" required autocomplete="username" placeholder="أدخل اسم المستخدم الخاص بك"></label>
+          <p id="entryUsernameFeedback" class="username-feedback" role="status" aria-live="polite" hidden></p>
           <label>كلمة المرور <b class="required-star">*</b><input id="entrySignupPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="كلمة المرور"></label>
           <label>تأكيد كلمة المرور <b class="required-star">*</b><input id="entrySignupConfirm" type="password" minlength="8" required autocomplete="new-password" placeholder="إعادة كتابة كلمة المرور"></label>
           <h2>الحالة الاجتماعية</h2>
@@ -2367,6 +2369,37 @@ function renderWizard(){
  document.getElementById('entryFinish').hidden=false;
  document.getElementById('wizardHeading').textContent=chosenEntryGender==='wife'?'تسجيل زوجة':'تسجيل زوج';
 }
+let mithaqUsernameCheckSequence=0;
+let mithaqUsernameCheckTimer=null;
+function usernameCharacterCount(value){return Array.from(String(value||'').trim()).length;}
+function showUsernameFeedback(message,state='error'){
+ const feedback=document.getElementById('entryUsernameFeedback');if(!feedback)return;
+ feedback.textContent=message||'';feedback.className='username-feedback '+state;feedback.hidden=!message;
+}
+async function checkMithaqUsername(showAvailable=true){
+ const input=document.getElementById('entryUsername');if(!input||!supabaseClient)return 'unavailable';
+ const username=input.value.trim(),count=usernameCharacterCount(username);
+ if(!username){showUsernameFeedback('');return 'empty';}
+ if(count>14){showUsernameFeedback('اسم المستخدم تجاوز 14 حرفاً.','error');return 'too_long';}
+ if(count<3){showUsernameFeedback('');return 'too_short';}
+ if(!/^[\p{L}0-9_]+$/u.test(username)){showUsernameFeedback('استخدم الحروف والأرقام والشرطة السفلية فقط.','error');return 'invalid_characters';}
+ const request=++mithaqUsernameCheckSequence;showUsernameFeedback('جارٍ التحقق من اسم المستخدم...','pending');
+ const {data,error}=await supabaseClient.rpc('mithaq_check_username',{p_username:username});
+ if(request!==mithaqUsernameCheckSequence)return 'stale';
+ if(error){showUsernameFeedback('تعذر التحقق الآن. سيُعاد الفحص عند التسجيل.','pending');return 'unavailable';}
+ const messages={taken:'اسم المستخدم مستخدم، اختر اسماً آخر.',inappropriate:'هذا الاسم غير مسموح. اختر اسماً محترماً.',too_long:'اسم المستخدم يجب ألا يتجاوز 14 حرفاً.',too_short:'اسم المستخدم يجب ألا يقل عن 3 أحرف.',invalid_characters:'استخدم الحروف والأرقام والشرطة السفلية فقط.'};
+ if(data==='available'){if(showAvailable)showUsernameFeedback('✓ اسم المستخدم متاح','success');else showUsernameFeedback('');}
+ else showUsernameFeedback(messages[String(data)]||'تعذر قبول اسم المستخدم. اختر اسماً آخر.','error');
+ return String(data||'');
+}
+document.getElementById('entryUsername')?.addEventListener('input',()=>{
+ if(mithaqUsernameCheckTimer)clearTimeout(mithaqUsernameCheckTimer);
+ const input=document.getElementById('entryUsername'),count=usernameCharacterCount(input.value);
+ if(!input.value.trim()){showUsernameFeedback('');return;}
+ if(count>14){showUsernameFeedback('اسم المستخدم تجاوز 14 حرفاً.','error');return;}
+ if(count<3){showUsernameFeedback('');return;}
+ mithaqUsernameCheckTimer=setTimeout(()=>{checkMithaqUsername(true);},350);
+});
 function validateWizardStep(stepNumber=currentWizardStep){
  const panel=wizardPanels.find(p=>Number(p.dataset.stepPanel)===stepNumber);
  for(const field of panel.querySelectorAll('input,select,textarea')){
@@ -2380,7 +2413,7 @@ function validateWizardStep(stepNumber=currentWizardStep){
  }
  if(stepNumber===1){
   const username=document.getElementById('entryUsername').value.trim();
-  if(username.length<3||username.length>=15)return 'اسم المستخدم يجب أن يكون من 3 إلى 14 حرفاً.';
+  if(usernameCharacterCount(username)<3||usernameCharacterCount(username)>14)return 'اسم المستخدم يجب أن يكون من 3 إلى 14 حرفاً.';
   if(!/^[\p{L}0-9_]+$/u.test(username))return 'اسم المستخدم يقبل الحروف والأرقام والشرطة السفلية فقط.';
   const password=document.getElementById('entrySignupPassword').value;
   if(password!==document.getElementById('entrySignupConfirm').value)return 'كلمتا المرور غير متطابقتين.';
@@ -2588,6 +2621,11 @@ document.getElementById('entryCreateForm').addEventListener('submit',async e=>{
  if(!supabaseClient){status.textContent=authUnavailableMessage();return;}
  const btn=document.getElementById('entryFinish');btn.disabled=true;status.textContent='جارٍ إنشاء الحساب...';
  const username=document.getElementById('entryUsername').value.trim();
+ const usernameCheck=await checkMithaqUsername(false);
+ if(usernameCheck!=='available'){
+  status.textContent=usernameCheck==='unavailable'?'تعذر التحقق من اسم المستخدم. حاول مرة أخرى.':'يرجى تصحيح اسم المستخدم قبل إنشاء الحساب.';
+  btn.disabled=false;document.getElementById('entryUsername')?.focus();return;
+ }
  const profile={public_listing_consent:true,terms_version:'2026-11-14-v1',terms_accepted_at:new Date().toISOString(),privacy_policy_accepted:true,honesty_declaration_accepted:!!document.getElementById('entryHonesty')?.checked,marriage_fee_agreed:!!document.getElementById('entryMarriageFee')?.checked,marriage_fee_amount_sar:500,marriage_fee_trigger:'marriage_contract_from_mithaq_introduction',username,full_name:document.getElementById('entryFullName').value.trim(),phone_number:document.getElementById('entryPhoneCountryCode').value+document.getElementById('entryPhone').value.replace(/\D/g,'').replace(/^0+/, ''),gender:chosenEntryGender,marriage_type:document.getElementById('entryMarriageType').value,family_status:document.getElementById('entryFamilyStatus').value,age:document.getElementById('entryAge').value,children:document.getElementById('entryChildren').value,country:document.getElementById('entryCountry').value,nationality:document.getElementById('entryNationality').value,city:document.getElementById('entryCity').value.trim(),weight:document.getElementById('entryWeight').value,height:document.getElementById('entryHeight').value,skin_color:document.getElementById('entrySkin').value,body_build:document.getElementById('entryBuild').value,religiosity:document.getElementById('entryReligiosity').value,prayer:document.getElementById('entryPrayer').value,smoking:document.getElementById('entrySmoking').value,covering:document.getElementById('entryCovering').value,education:document.getElementById('entryEducation').value,financial_status:document.getElementById('entryFinancial').value,work_field:document.getElementById('entryWorkField').value,work:document.getElementById('entryWork').value.trim(),monthly_income:document.getElementById('entryMonthlyIncome').value,health:document.getElementById('entryHealth').value,about:document.getElementById('entryAbout').value.trim(),partner_preferences:document.getElementById('entryPartner').value.trim()};
  try{
   const email=document.getElementById('entrySignupEmail').value.trim();
@@ -2631,6 +2669,12 @@ document.getElementById('entryCreateForm').addEventListener('submit',async e=>{
    status.textContent='هذا البريد الإلكتروني مسجّل مسبقاً. سجّل الدخول إلى حسابك بدلاً من إنشاء حساب جديد.';
   }else if(signupError.includes('MITHAQ_USERNAME_TOO_LONG')){
    status.textContent='اسم المستخدم يجب ألا يتجاوز 14 حرفاً.';
+  }else if(signupError.includes('MITHAQ_USERNAME_INAPPROPRIATE')){
+   status.textContent='هذا الاسم غير مسموح. اختر اسماً محترماً.';
+  }else if(signupError.includes('MITHAQ_USERNAME_TOO_SHORT')){
+   status.textContent='اسم المستخدم يجب ألا يقل عن 3 أحرف.';
+  }else if(signupError.includes('MITHAQ_USERNAME_INVALID_CHARACTERS')){
+   status.textContent='استخدم الحروف والأرقام والشرطة السفلية فقط.';
   }else{
    status.textContent='تعذر إنشاء الحساب: '+(signupError||'حدث خطأ');
   }
