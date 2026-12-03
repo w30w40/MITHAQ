@@ -403,8 +403,8 @@ body.authenticated nav button:nth-child(4n),body.authenticated .member-drawer bu
 @media(max-width:520px){
  #entrySignupForm .wizard-panel{padding:15px 12px!important;margin:14px 0!important}
 
-/* Remove only the pink outline separators around registration panels. Keep panel backgrounds, spacing, fields and behavior unchanged. */
-#entrySignupForm .wizard-panel{border:0!important;box-shadow:none!important}
+/* Flatten registration panels after removing their outlines: eliminate leftover empty card space while preserving a small gap between field groups. */
+#entrySignupForm .wizard-panel{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:0 0 10px!important;border-radius:0!important}
  #entrySignupForm .wizard-panel>label{font-size:15px!important;margin-bottom:17px}
  #entrySignupForm .wizard-panel input:not([type=checkbox]),#entrySignupForm .wizard-panel select,#entrySignupForm .wizard-panel textarea{height:52px;min-height:52px;font-size:15px!important;padding:9px 12px}
  #entrySignupForm .wizard-panel textarea{height:105px;min-height:105px}
