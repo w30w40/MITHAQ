@@ -3290,10 +3290,28 @@ async function openMithaqAdminMemberEditor(person){
  if(changeEventsError)throw changeEventsError;
  fields.forEach(([key,label])=>{
   const wrap=document.createElement('label');wrap.className='field';wrap.textContent=label;
-  const control=document.createElement(['about','partner_preferences'].includes(key)?'textarea':'input');
-  control.name=key;control.value=String(key==='username'?(original.username||person.display_name||''):key==='country'?(original.country||person.country||''):key==='city'?(original.city||person.region||''):key==='marriage_type'?(person.marriage_type||original.marriage_type||''):key==='about'?(original.about||person.life_text||''):(original[key]??''));
-  if(control.tagName==='TEXTAREA'){control.rows=key==='about'?4:3;control.maxLength=5000;}
-  else{control.type='text';control.maxLength=key==='age'?3:500;control.inputMode=['age','height','weight','monthly_income'].includes(key)?'decimal':'text';}
+  const freeTextFields=['about','partner_preferences'];
+  const choiceSets={
+   gender:['ذكر','أنثى'],age:Array.from({length:63},(_,i)=>String(i+18)),
+   height:Array.from({length:81},(_,i)=>String(i+130)),weight:Array.from({length:151},(_,i)=>String(i+30)),
+   marriage_type:['معلن','مسيار','لا مانع من التعدد'],family_status:['أعزب','متزوج','مطلق','أرمل'],
+   children:['لا يوجد','1','2','3','4','5','6 فأكثر'],
+   skin_color:['أبيض','حنطي','أسمر','داكن'],body_build:['نحيف','متوسط','ممتلئ','رياضي'],
+   religiosity:['ملتزم','متدين','متوسط','أفضل عدم التحديد'],prayer:['محافظ','غالباً','أحياناً','لا أصلي'],
+   smoking:['غير مدخن','مدخن','أحياناً'],covering:['محجبة','منتقبة','غير محجبة','لحية','بدون لحية'],
+   education:['ابتدائي','متوسط','ثانوي','دبلوم','جامعي','دراسات عليا'],
+   financial_status:['ممتاز','جيد جداً','جيد','متوسط','محدود'],health:['جيد','ممتاز','لدي حالة صحية'],
+   monthly_income:['بدون دخل','أقل من 3000','3000-5000','5000-8000','8000-12000','12000-20000','أكثر من 20000']
+  };
+  const currentValue=String(key==='username'?(original.username||person.display_name||''):key==='country'?(original.country||person.country||''):key==='city'?(original.city||person.region||''):key==='marriage_type'?(person.marriage_type||original.marriage_type||''):key==='about'?(original.about??person.life_text??''):(original[key]??''));
+  const control=document.createElement(freeTextFields.includes(key)?'textarea':choiceSets[key]?'select':'input');
+  control.name=key;
+  if(control.tagName==='TEXTAREA'){control.rows=key==='about'?4:3;control.value=currentValue;}
+  else if(control.tagName==='SELECT'){
+   const values=[...choiceSets[key]];if(currentValue&&!values.includes(currentValue))values.unshift(currentValue);
+   const blank=document.createElement('option');blank.value='';blank.textContent='اختر';control.append(blank);
+   values.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;control.append(option);});control.value=currentValue;
+  }else{control.type='text';control.value=currentValue;control.maxLength=500;}
   controls[key]=control;wrap.append(control);
   const eventKeys=key==='username'?['username','display_name']:key==='about'?['about','life_text']:key==='city'?['city','region']:key==='country'?['country']: [key];
   const relatedEvents=changeEvents.filter(change=>eventKeys.includes(change.field_key));
@@ -3316,7 +3334,7 @@ async function openMithaqAdminMemberEditor(person){
   save.disabled=true;status.textContent='جارٍ حفظ الملف...';
   try{
    const next={...original};
-   fields.forEach(([key])=>{const value=controls[key].value.trim();if(value==='')delete next[key];else next[key]=value;});
+   fields.forEach(([key])=>{const raw=controls[key].value;const value=['about','partner_preferences'].includes(key)?raw:raw.trim();if(value===''&& !['about','partner_preferences'].includes(key))delete next[key];else next[key]=value;});
    const displayName=controls.username.value.trim()||person.display_name||'عضو ميثاق';
    const country=controls.country.value.trim();const region=controls.city.value.trim();const marriage=controls.marriage_type.value.trim();
    next.username=displayName;next.country=country;next.city=region;next.marriage_type=marriage;next.about=controls.about.value;
