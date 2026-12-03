@@ -370,16 +370,6 @@ body.authenticated #entryGate{display:none}
 #entrySignupForm .wizard-actions #entryFinish{display:block;width:100%;min-width:0}
 @media(max-width:520px){#entrySignupForm .wizard-panel-card{padding:17px 14px;margin-bottom:16px}#entrySignupForm .wizard-panel>label{font-size:18px;margin-bottom:24px}#entrySignupForm .wizard-panel input:not([type=checkbox]),#entrySignupForm .wizard-panel select,#entrySignupForm .wizard-panel textarea{font-size:18px;height:64px}}
 
-/* Personal details section styled like the reference registration form */
-#entrySignupForm .wizard-panel[data-step-panel="5"]{background:#fff9fa;border:1px solid #e7cbd4;border-radius:20px;padding:22px;margin:28px 0}
-#entrySignupForm .wizard-panel[data-step-panel="5"] h2{background:#eef5f8;border:1px solid #dce8ee;border-radius:8px;padding:12px 16px;margin:0 0 28px;font-size:23px}
-#entrySignupForm .wizard-panel[data-step-panel="5"]>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,auto);align-items:center;gap:12px;margin:0 0 22px}
-#entrySignupForm .wizard-panel[data-step-panel="5"]>label input{grid-column:1;grid-row:1}
-#entrySignupForm .wizard-panel[data-step-panel="5"]>label .required-star{grid-column:2;grid-row:1}
-#entrySignupForm .wizard-panel[data-step-panel="5"] .muted{background:#eef5f8;border-radius:12px;padding:14px;line-height:1.8}
-#entrySignupForm .wizard-panel[data-step-panel="6"]{background:#fff;border:1px solid #e6e9ec;border-radius:20px;padding:22px;margin:24px 0}
-@media(max-width:520px){#entrySignupForm .wizard-panel[data-step-panel="5"]{padding:16px 12px}#entrySignupForm .wizard-panel[data-step-panel="5"]>label{grid-template-columns:1fr;gap:8px}#entrySignupForm .wizard-panel[data-step-panel="5"]>label input{grid-column:1;grid-row:2}#entrySignupForm .wizard-panel[data-step-panel="5"]>label .required-star{grid-column:1;grid-row:1}}
-
 /* Mawada-inspired colour system: soft distinct colours for every registration section and app menu. */
 #entrySignupForm .wizard-panel{border:1px solid #eadde4;border-radius:20px;padding:22px;margin:22px 0;box-shadow:0 5px 18px rgba(120,65,88,.055)}
 #entrySignupForm .wizard-panel[data-step-panel="1"]{background:#fff1f5;border-color:#f1cbd8}
@@ -390,26 +380,11 @@ body.authenticated #entryGate{display:none}
 #entrySignupForm .wizard-panel[data-step-panel="6"]{background:#fff9e9;border-color:#eadfb9}
 #entrySignupForm .wizard-panel h2{color:#b63863;border-bottom:2px solid #e8bfd0;padding-bottom:12px}
 #entrySignupForm .wizard-panel input:not([type=checkbox]),#entrySignupForm .wizard-panel select,#entrySignupForm .wizard-panel textarea{border:1px solid #d9dfe8;border-radius:14px;background:#fff;box-shadow:inset 0 1px 2px #24384a08}
-#entrySignupForm .entry-phone-wrap{position:relative;display:grid;grid-template-columns:minmax(130px,auto) minmax(0,1fr);gap:8px;align-items:stretch;grid-column:1/-1}
-#entrySignupForm .entry-phone-country-button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:12px 14px;border:1px solid #e5bfd0;border-radius:14px;background:#fff0f5;color:#7e3150;font:inherit;font-size:16px;cursor:pointer}
-#entrySignupForm .entry-phone-country-button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#entrySignupForm .entry-phone-wrap>input#entryPhone{min-width:0;width:100%}
-#entrySignupForm .entry-phone-country-menu{position:absolute;z-index:1000;top:calc(100% + 8px);right:0;left:0;background:#fff;border:1px solid #e6c6d3;border-radius:18px;box-shadow:0 14px 36px #44202d2b;padding:12px;max-height:340px;display:flex;flex-direction:column;gap:9px}
-#entrySignupForm .entry-phone-country-menu[hidden]{display:none!important}
-#entrySignupForm .entry-phone-country-menu>input{width:100%;height:48px;padding:10px 14px;border:1px solid #d9e5ee;border-radius:12px;background:#f6fbff}
-#entrySignupForm .entry-phone-country-options{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;max-height:255px}
-#entrySignupForm .entry-phone-country-option{width:100%;text-align:right;padding:11px 12px;border:0;border-radius:10px;background:#fff;color:#3d5265;font:inherit;font-size:15px;cursor:pointer}
-#entrySignupForm .entry-phone-country-option:nth-child(4n+1){background:#fff1f5}
-#entrySignupForm .entry-phone-country-option:nth-child(4n+2){background:#eff7ff}
-#entrySignupForm .entry-phone-country-option:nth-child(4n+3){background:#f4f0ff}
-#entrySignupForm .entry-phone-country-option:nth-child(4n){background:#effaf5}
-#entrySignupForm .entry-phone-country-option:active{outline:2px solid #d94b78}
-#entrySignupForm .entry-phone-country-empty{padding:12px;color:#7b8792;text-align:center}
 body.authenticated nav button:nth-child(4n+1),body.authenticated .member-drawer button:nth-child(4n+1){background:#fff0f5;color:#a8325c;border-color:#f0cbd8}
 body.authenticated nav button:nth-child(4n+2),body.authenticated .member-drawer button:nth-child(4n+2){background:#edf6ff;color:#28668f;border-color:#cfe2f2}
 body.authenticated nav button:nth-child(4n+3),body.authenticated .member-drawer button:nth-child(4n+3){background:#f3efff;color:#65518f;border-color:#ddd3f3}
 body.authenticated nav button:nth-child(4n),body.authenticated .member-drawer button:nth-child(4n){background:#eff9f3;color:#34775a;border-color:#d0e8d8}
-@media(max-width:520px){#entrySignupForm .wizard-panel{padding:16px 12px;margin:16px 0}#entrySignupForm .entry-phone-wrap{grid-template-columns:1fr}#entrySignupForm .entry-phone-country-button{min-height:54px}#entrySignupForm .entry-phone-wrap>input#entryPhone{min-height:60px}}
+@media(max-width:520px){#entrySignupForm .wizard-panel{padding:16px 12px;margin:16px 0}}
 </style>
 
 <style id="mithaq-profile-responsive-fix">
@@ -1772,6 +1747,7 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
           <p id="entryUsernameFeedback" class="username-feedback" role="status" aria-live="polite" hidden></p>
           <label>كلمة المرور <b class="required-star">*</b><input id="entrySignupPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="كلمة المرور"></label>
           <label>تأكيد كلمة المرور <b class="required-star">*</b><input id="entrySignupConfirm" type="password" minlength="8" required autocomplete="new-password" placeholder="إعادة كتابة كلمة المرور"></label>
+          <label>البريد الإلكتروني <b class="required-star">*</b><input id="entrySignupEmail" type="email" required autocomplete="email" placeholder="أدخل بريدك الإلكتروني"></label>
           <h2>الحالة الاجتماعية</h2>
           
           <label>الحالة العائلية <b class="required-star">*</b><select id="entryFamilyStatus" required><option value="">إختر ..</option><option>آنسة</option><option>مطلقة</option><option>أرملة</option></select></label>
@@ -1817,40 +1793,6 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
           <label>مواصفات الشريك الذي ترغب الارتباط به <textarea id="entryPartner" placeholder="اكتب مواصفات الشريك بحرية وبما يناسبك"></textarea></label>
           <h2>تحدث عن نفسك</h2>
           <label>نبذة عنك <textarea id="entryAbout" placeholder="اكتب نبذة عن نفسك بحرية"></textarea></label>
-        </section>
-        <section class="wizard-panel" data-step-panel="5" hidden>
-          <h2>المعلومات الشخصية</h2>
-          <label>الاسم الكامل <b class="required-star">*</b><input id="entryFullName" type="text" maxlength="100" required autocomplete="name" placeholder="أدخل اسمك الكامل"></label>
-          <label class="entry-phone-label">رقم الهاتف <b class="required-star">*</b><div class="entry-phone-wrap"><button type="button" id="entryPhoneCountryButton" class="entry-phone-country-button" aria-expanded="false"><span id="entryPhoneCountryCurrent">🇸🇦 السعودية +966</span><span aria-hidden="true">⌄</span></button><input id="entryPhoneCountryCode" type="hidden" value="+966"><input id="entryPhone" type="tel" maxlength="20" required autocomplete="tel-national" inputmode="tel" placeholder="أدخل رقم الهاتف بدون مفتاح الدولة"><div id="entryPhoneCountryMenu" class="entry-phone-country-menu" hidden><input id="entryPhoneCountrySearch" type="search" placeholder="ابحث عن الدولة أو مفتاح الاتصال"><div id="entryPhoneCountryOptions" class="entry-phone-country-options" role="listbox"></div></div></div></label>
-          <label>البريد الإلكتروني <b class="required-star">*</b><input id="entrySignupEmail" type="email" required autocomplete="email" placeholder="أدخل بريدك الإلكتروني"></label>
-          <p class="muted">بيانات الاسم والهاتف تُحفظ ضمن بيانات الحساب الخاصة، ولا تُعرض كجزء من الملف العام.</p>
-        </section>
-        <section class="wizard-panel" data-step-panel="6" hidden>
-          <h2>التعهد والشروط قبل إنشاء الحساب</h2>
-          <p class="muted">اقرأ البنود التالية بعناية. لا يتم إنشاء الحساب إلا بعد الموافقة الصريحة على كل التعهدات المطلوبة.</p>
-          <details class="mithaq-legal-details"><summary>سياسة الخصوصية وحماية البيانات</summary>
-            <p>يجمع ميثاق بيانات التسجيل والملف الشخصي والرسائل والبيانات التقنية اللازمة لتشغيل الحساب وحمايته وتقديم خدمات التعارف. تُستخدم البيانات لإدارة الحساب، وإظهار الملف للأعضاء وفق خيارات الخصوصية، وتشغيل المراسلات، ومراجعة البلاغات ومنع إساءة الاستخدام.</p>
-            <p>لا تنشر بيانات الاتصال الشخصية مثل الهاتف والبريد ضمن الملف العام. لا تشارك كلمة المرور أو رموز التحقق مع أي عضو أو مع إدارة ميثاق. تجنب إدخال أرقام الهوية أو الحسابات البنكية أو العناوين الدقيقة في النبذة أو الرسائل العامة.</p>
-            <p>تظهر بيانات الملف، بما فيها الحالة الصحية ومواصفات شريك الحياة، تلقائياً للأعضاء المسجلين في ميثاق. وتبقى بيانات الإدارة والبيانات الداخلية والصلاحيات محصورة بالمخولين. لا نبيع البيانات الشخصية. وقد تتم معالجة البيانات عبر مزودي الاستضافة والخدمات التقنية اللازمة لتشغيل التطبيق.</p>
-            <p>يمكن للعضو تعديل بياناته وخيارات الظهور، وطلب إغلاق حسابه أو حذف بياناته عبر قنوات الدعم المتاحة. قد نحتفظ بقدر محدود من السجلات عند الحاجة الأمنية أو لمعالجة النزاعات أو للامتثال للالتزامات القانونية. لا يمكن ضمان سرية مطلقة لأي خدمة متصلة بالإنترنت.</p>
-          </details>
-          <details class="mithaq-legal-details"><summary>شروط الاستخدام وقواعد السلوك</summary>
-            <p>يجب أن يكون المستخدم بالغاً 18 عاماً على الأقل، وأن يقدم معلومات صحيحة وحديثة، وأن يستخدم ميثاق بجدية واحترام وبقصد التعارف للزواج. يمنع انتحال الشخصية، أو نشر معلومات كاذبة أو مضللة، أو التحرش والتهديد والابتزاز والاحتيال، أو استخدام التطبيق للإعلانات أو جمع البيانات أو الإزعاج.</p>
-            <p>يحترم كل عضو خصوصية الآخرين وحقهم في الرفض، ولا يعيد نشر صورهم أو رسائلهم أو بياناتهم خارج التطبيق دون موافقتهم. لا ترسل أموالاً أو مستندات أو معلومات مالية لأشخاص تعرفت عليهم عبر التطبيق. أبلغ الإدارة عن الحسابات المخالفة.</p>
-            <p>يجوز للإدارة مراجعة البلاغات واتخاذ إجراءات متناسبة، مثل إخفاء المحتوى أو تعليق الحساب أو إيقافه عند مخالفة الشروط. ميثاق وسيلة للتواصل ولا يضمن العثور على شريك أو صحة كل معلومة يكتبها المستخدم أو نجاح العلاقة، وعلى الطرفين التحقق والتعارف بأمان.</p>
-          </details>
-          <details class="mithaq-legal-details"><summary>شروط العضوية المميزة والاشتراك الشهري</summary>
-            <p>العضوية المميزة خدمة اختيارية مدفوعة لمدة شهر وفق السعر والعملة اللذين تعرضهما الإدارة للعضو قبل الدفع بحسب بلد الاشتراك. يجب تأكيد السعر ووسيلة الدفع وأي شروط للتجديد أو الإلغاء قبل السداد. لا يتم تفعيل المزايا إلا بعد تأكيد الإدارة استلام المبلغ، ولا يوجد في الوقت الحالي خصم آلي أو تجديد آلي داخل التطبيق.</p>
-            <p>قد تشمل المزايا الشارة المميزة وبعض خصائص المراسلة والوسائط وفق ما هو متاح ومعلن داخل التطبيق. لا تمنح العضوية المميزة حق مخالفة قواعد الاستخدام أو ضمان الحصول على شريك.</p>
-          </details>
-          <details class="mithaq-legal-details"><summary>تعهد الجدية والصدق وعمولة إتمام الزواج</summary>
-            <p>أتعهد بأن بياناتي وصوري ومعلوماتي صحيحة، وأنني جاد/ة في التعارف بقصد الزواج، وأحترم الطرف الآخر وخصوصيته وقراره. وأقر بأنني إذا تم التعارف بيني وبين الطرف الآخر عن طريق ميثاق ثم أُبرم عقد الزواج بيننا، ألتزم بسداد عمولة إدارة ميثاق وقدرها <strong>500 ريال سعودي عن كل طرف</strong>؛ أي 500 ريال من كل شخص من الطرفين، بإجمالي 1,000 ريال سعودي للطرفين معاً. تستحق العمولة عند إتمام عقد الزواج، ويتم ترتيب سدادها مباشرة مع إدارة ميثاق. لا يقوم التطبيق حالياً بخصم هذه العمولة آلياً.</p>
-            <p>لا تُفرض العمولة لمجرد التسجيل أو المحادثة أو تبادل طلبات التعارف؛ وإنما عند إتمام عقد الزواج بين طرفين كان التعارف بينهما عن طريق ميثاق. أتعهد بإبلاغ الإدارة بصدق عند تحقق ذلك.</p>
-          </details>
-          <label class="wizard-check"><input id="entryTerms" type="checkbox" required> قرأت سياسة الخصوصية وشروط الاستخدام والاشتراك المميز وأوافق عليها.</label>
-          <label class="wizard-check"><input id="entryConsent" type="checkbox" required> أوافق على ظهور ملفي الأساسي للأعضاء المسجلين، وأفهم أنني أستطيع تعديل خيارات الظهور المتاحة.</label>
-          <label class="wizard-check"><input id="entryHonesty" type="checkbox" required> أتعهد بالجدية والصدق وصحة بياناتي واحترام خصوصية وقرار الطرف الآخر.</label>
-          <label class="wizard-check"><input id="entryMarriageFee" type="checkbox" required> أوافق على عمولة إتمام الزواج: 500 ريال سعودي عليّ بصفتي أحد الطرفين عند إبرام عقد الزواج من تعارف تم عبر ميثاق.</label>
         </section>
         <div class="wizard-actions">
           <button id="entryBack" class="wizard-back" type="button" hidden>السابق</button>
@@ -2439,7 +2381,7 @@ document.querySelectorAll('[data-gender]').forEach(b=>b.addEventListener('click'
 document.getElementById('entryNext').addEventListener('click',()=>{
  const error=validateWizardStep(),status=document.getElementById('entrySignupStatus');
  if(error){status.textContent=error;return;}
- status.textContent='';currentWizardStep=Math.min(5,currentWizardStep+1);renderWizard();
+ status.textContent='';currentWizardStep=Math.min(4,currentWizardStep+1);renderWizard();
  document.getElementById('entrySignupForm').scrollIntoView({behavior:'smooth',block:'start'});
 });
 document.getElementById('entryBack').addEventListener('click',()=>{
@@ -2577,43 +2519,10 @@ function mithaqCountryFlagBadge(country){
  const flag=String.fromCodePoint(...row[0].split('').map(ch=>127397+ch.charCodeAt(0)));
  const badge=document.createElement('span');badge.className='mithaq-country-flag-badge';badge.textContent=flag;badge.title='دولة العضو: '+row[1];badge.setAttribute('role','img');badge.setAttribute('aria-label','دولة العضو: '+row[1]);return badge;
 }
-const phoneCountryButton=document.getElementById('entryPhoneCountryButton');
-const phoneCountryMenu=document.getElementById('entryPhoneCountryMenu');
-const phoneCountrySearch=document.getElementById('entryPhoneCountrySearch');
-const phoneCountryOptions=document.getElementById('entryPhoneCountryOptions');
-const phoneCountryCode=document.getElementById('entryPhoneCountryCode');
-const phoneCountryCurrent=document.getElementById('entryPhoneCountryCurrent');
-function phoneCountryFlag(iso){return String.fromCodePoint(...iso.toUpperCase().split('').map(ch=>127397+ch.charCodeAt(0)));}
-function renderPhoneCountryOptions(query=''){
- const q=query.trim().toLocaleLowerCase('ar');
- const filtered=phoneCountryRows.filter(([iso,name,code])=>name.toLocaleLowerCase('ar').includes(q)||iso.toLowerCase().includes(q)||('+'+code).includes(q));
- phoneCountryOptions.replaceChildren();
- filtered.forEach(([iso,name,code])=>{
-  const option=document.createElement('button');option.type='button';option.className='entry-phone-country-option';option.setAttribute('role','option');
-  option.textContent=phoneCountryFlag(iso)+' '+name+'  +'+code;
-  option.addEventListener('click',()=>{
-   phoneCountryCode.value='+'+code;phoneCountryCurrent.textContent=phoneCountryFlag(iso)+' '+name+' +'+code;
-   phoneCountryMenu.hidden=true;phoneCountryButton.setAttribute('aria-expanded','false');
-  });
-  phoneCountryOptions.appendChild(option);
- });
- if(!filtered.length){const empty=document.createElement('p');empty.className='entry-phone-country-empty';empty.textContent='لا توجد دولة مطابقة';phoneCountryOptions.appendChild(empty);}
-}
-renderPhoneCountryOptions();
-phoneCountryButton.addEventListener('click',()=>{
- phoneCountryMenu.hidden=!phoneCountryMenu.hidden;
- phoneCountryButton.setAttribute('aria-expanded',String(!phoneCountryMenu.hidden));
- if(!phoneCountryMenu.hidden){phoneCountrySearch.value='';renderPhoneCountryOptions();phoneCountrySearch.focus();}
-});
-phoneCountrySearch.addEventListener('input',()=>renderPhoneCountryOptions(phoneCountrySearch.value));
-document.addEventListener('click',event=>{
- if(!event.target.closest('.entry-phone-wrap')){phoneCountryMenu.hidden=true;phoneCountryButton.setAttribute('aria-expanded','false');}
-});
-
 document.getElementById('entryCreateForm').addEventListener('submit',async e=>{
  e.preventDefault();const status=document.getElementById('entrySignupStatus');
  let error='';
- for(let stepNumber=1;stepNumber<=6;stepNumber++){
+ for(let stepNumber=1;stepNumber<=4;stepNumber++){
   error=validateWizardStep(stepNumber);
   if(error){
    status.textContent='القسم '+stepNumber+': '+error;
@@ -2630,7 +2539,7 @@ document.getElementById('entryCreateForm').addEventListener('submit',async e=>{
   status.textContent=usernameCheck==='unavailable'?'تعذر التحقق من اسم المستخدم. حاول مرة أخرى.':'يرجى تصحيح اسم المستخدم قبل إنشاء الحساب.';
   btn.disabled=false;document.getElementById('entryUsername')?.focus();return;
  }
- const profile={public_listing_consent:true,terms_version:'2026-11-14-v1',terms_accepted_at:new Date().toISOString(),privacy_policy_accepted:true,honesty_declaration_accepted:!!document.getElementById('entryHonesty')?.checked,marriage_fee_agreed:!!document.getElementById('entryMarriageFee')?.checked,marriage_fee_amount_sar:500,marriage_fee_trigger:'marriage_contract_from_mithaq_introduction',username,full_name:document.getElementById('entryFullName').value.trim(),phone_number:document.getElementById('entryPhoneCountryCode').value+document.getElementById('entryPhone').value.replace(/\D/g,'').replace(/^0+/, ''),gender:chosenEntryGender,marriage_type:document.getElementById('entryMarriageType').value,family_status:document.getElementById('entryFamilyStatus').value,age:document.getElementById('entryAge').value,children:document.getElementById('entryChildren').value,country:document.getElementById('entryCountry').value,nationality:document.getElementById('entryNationality').value,city:document.getElementById('entryCity').value.trim(),weight:document.getElementById('entryWeight').value,height:document.getElementById('entryHeight').value,skin_color:document.getElementById('entrySkin').value,body_build:document.getElementById('entryBuild').value,religiosity:document.getElementById('entryReligiosity').value,prayer:document.getElementById('entryPrayer').value,smoking:document.getElementById('entrySmoking').value,covering:document.getElementById('entryCovering').value,education:document.getElementById('entryEducation').value,financial_status:document.getElementById('entryFinancial').value,work_field:document.getElementById('entryWorkField').value,work:document.getElementById('entryWork').value.trim(),monthly_income:document.getElementById('entryMonthlyIncome').value,health:document.getElementById('entryHealth').value,about:document.getElementById('entryAbout').value.trim(),partner_preferences:document.getElementById('entryPartner').value.trim()};
+  const profile={username,gender:chosenEntryGender,marriage_type:document.getElementById('entryMarriageType').value,family_status:document.getElementById('entryFamilyStatus').value,age:document.getElementById('entryAge').value,children:document.getElementById('entryChildren').value,country:document.getElementById('entryCountry').value,nationality:document.getElementById('entryNationality').value,city:document.getElementById('entryCity').value.trim(),weight:document.getElementById('entryWeight').value,height:document.getElementById('entryHeight').value,skin_color:document.getElementById('entrySkin').value,body_build:document.getElementById('entryBuild').value,religiosity:document.getElementById('entryReligiosity').value,prayer:document.getElementById('entryPrayer').value,smoking:document.getElementById('entrySmoking').value,covering:document.getElementById('entryCovering').value,education:document.getElementById('entryEducation').value,financial_status:document.getElementById('entryFinancial').value,work_field:document.getElementById('entryWorkField').value,work:document.getElementById('entryWork').value.trim(),monthly_income:document.getElementById('entryMonthlyIncome').value,health:document.getElementById('entryHealth').value,about:document.getElementById('entryAbout').value.trim(),partner_preferences:document.getElementById('entryPartner').value.trim()};
  try{
   const email=document.getElementById('entrySignupEmail').value.trim();
   const password=document.getElementById('entrySignupPassword').value;
