@@ -3305,7 +3305,7 @@ async function openMithaqAdminMemberEditor(person){
    monthly_income:['بدون دخل','أقل من 3000','3000-5000','5000-8000','8000-12000','12000-20000','أكثر من 20000']
   };
   const rawGender=String(original.gender||'').trim().toLowerCase();
-  const currentValue=String(key==='username'?(original.username||person.display_name||''):key==='nationality'?(original.nationality||''):key==='country'?(original.country||person.country||''):key==='city'?(original.city||person.region||''):key==='marriage_type'?(person.marriage_type||original.marriage_type||''):key==='about'?(original.about??person.life_text??''):key==='gender'?((['wife','female','أنثى','امرأة','انثى'].includes(rawGender))?'wife':(['husband','male','ذكر','رجل'].includes(rawGender))?'husband':String(original.gender??'')):(original[key]??''));
+  const currentValue=String(key==='username'?(original.username||person.display_name||''):key==='nationality'?worldArabicCountryValue(original.nationality||''):key==='country'?worldArabicCountryValue(original.country||person.country||''):key==='city'?worldArabicRegionValue(original.country||person.country||'',original.city||person.region||''):key==='marriage_type'?(person.marriage_type||original.marriage_type||''):key==='about'?(original.about??person.life_text??''):key==='gender'?((['wife','female','أنثى','امرأة','انثى'].includes(rawGender))?'wife':(['husband','male','ذكر','رجل'].includes(rawGender))?'husband':String(original.gender??'')):(original[key]??''));
   const control=document.createElement(freeTextFields.includes(key)?'textarea':(choiceSets[key]||['nationality','country','city'].includes(key))?'select':'input');
   control.name=key;
   if(control.tagName==='TEXTAREA'){control.rows=key==='about'?4:3;control.value=currentValue;}
