@@ -37,7 +37,8 @@ BEGIN
   IF jsonb_typeof(COALESCE(p_details, '{}'::jsonb)) <> 'object' THEN
     RAISE EXCEPTION 'profile_details_must_be_object' USING ERRCODE = '22023';
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM public.profiles WHERE id = p_member_id FOR UPDATE) THEN
+  PERFORM 1 FROM public.profiles WHERE id = p_member_id FOR UPDATE;
+  IF NOT FOUND THEN
     RAISE EXCEPTION 'member_profile_not_found' USING ERRCODE = 'P0002';
   END IF;
 
