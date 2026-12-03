@@ -2795,7 +2795,7 @@ async function loadMithaqMemberRelations(action){
     status.textContent=remaining?'عدد الأعضاء: '+remaining:(action==='interest'?'قائمة اهتمامك فارغة.':'قائمة التجاهل فارغة.');
    });
   }else{actionButton.textContent='اهتمام متبادل';actionButton.disabled=true;}
-  row.append(avatar,info,actionButton);const adminEdit=makeMithaqAdminMemberEditButton(person);if(adminEdit)row.append(adminEdit);host.append(row);
+  row.append(avatar,info,actionButton);host.append(row);
  });
 }
 async function loadMithaqInterestedBy(){
@@ -2822,7 +2822,7 @@ async function loadMithaqInterestedBy(){
    if(saveError){status.textContent='تعذر تسجيل اهتمامك: '+saveError.message;interest.disabled=false;return;}
    interest.textContent='♥ تمت إضافة الاهتمام';interest.classList.add('active');
   });
-  row.append(info,interest);const adminEdit=makeMithaqAdminMemberEditButton(person);if(adminEdit)row.append(adminEdit);host.append(row);
+  row.append(info,interest);host.append(row);
  });
 }
 async function loadMithaqProfileVisitors(){
@@ -2852,7 +2852,7 @@ async function loadMithaqProfileVisitors(){
   const meta=document.createElement('small');meta.textContent=['آخر زيارة: '+new Date(event.created_at).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'})].join(' • ');
   info.append(name,meta);
   const open=document.createElement('button');open.type='button';open.className='secondary';open.textContent='عرض الملف';open.addEventListener('click',()=>showChatMemberProfile(person.id,person.display_name||'عضو ميثاق','menuFeature'));
-  row.append(avatar,info,open);const adminEdit=makeMithaqAdminMemberEditButton(person);if(adminEdit)row.append(adminEdit);host.append(row);
+  row.append(avatar,info,open);host.append(row);
  });
  status.textContent=count?'عدد الأعضاء الذين زاروا ملفك: '+count:'لا توجد زيارات متاحة للعرض حالياً.';
 }
@@ -3973,7 +3973,7 @@ function renderMithaqHomeFeed(data){
   const meta=document.createElement('p');meta.textContent=[person.age?person.age+' سنة':'',worldArabicRegionValue(person.country,person.city||person.region||'')||worldArabicCountryValue(person.country)].filter(Boolean).join(' • ')||'عضو ميثاق';
   const action=document.createElement('button');action.type='button';action.className='secondary mithaq-live-message';action.textContent='مراسلة';
   avatarWrap.style.cursor='pointer';avatarWrap.addEventListener('click',()=>showChatMemberProfile(person.id,person.display_name,'home'));action.addEventListener('click',()=>{show('messages');openChat(person.id,person.display_name||'عضو ميثاق');});
-  card.append(avatarWrap,name,meta,action);const adminEdit=makeMithaqAdminMemberEditButton(person);if(adminEdit)card.append(adminEdit);host.append(card);
+  card.append(avatarWrap,name,meta,action);host.append(card);
  });
  status.textContent=data?.length?'تظهر هنا جميع الحسابات النشطة التي وافقت على الظهور. علامة الاتصال تعكس آخر نشاط خلال 5 دقائق.':'لا يوجد أعضاء آخرون متاحون حالياً.';
 }
@@ -4114,7 +4114,7 @@ function renderMithaqMembers(){
   avatar.addEventListener('click',()=>managed?showManagedMemberProfile(person):showChatMemberProfile(person.id,person.display_name,'members'));
   name.title='اضغط لعرض الملف الشخصي';name.style.cursor='pointer';name.addEventListener('click',()=>managed?showManagedMemberProfile(person):showChatMemberProfile(person.id,person.display_name,'members'));
   card.append(avatar,nameBar);if(managedLabel)card.append(managedLabel);card.append(meta,presence,button);
-  const adminEdit=makeMithaqAdminMemberEditButton(person);if(adminEdit)card.append(adminEdit);
+  
   host.append(card);
  });
  if(visiblePeople.length<people.length){
