@@ -3272,7 +3272,7 @@ async function openMithaqAdminMemberEditor(person){
  if(!person||person.is_platform_managed===true)return;
  const {data:freshRows,error:freshError}=await supabaseClient.rpc('mithaq_public_member_profiles_v2',{p_user_ids:[person.id]});
  if(freshError){alert('تعذر تحميل بيانات العضو قبل التعديل: '+freshError.message);return;}
- const fresh=freshRows?.[0];if(!fresh){alert('ملف العضو غير متاح للتعديل حالياً.');return;}
+ const fresh=freshRows?.[0];if(!fresh){alert('ملف العضو غير متاح للتعديل حالياً.');return;}if(fresh.id&&fresh.id!==person.id){alert('توقف الحفظ: معرّف العضو المحمّل لا يطابق العضو المحدد. أعد فتح الملف.');return;}
  person={...person,...fresh,details:fresh.details||{}};
  const existing=document.getElementById('mithaqAdminFullProfileEditor');if(existing)existing.remove();
  const page=document.createElement('section');page.id='mithaqAdminFullProfileEditor';page.className='mithaq-full-member-profile';page.dir='rtl';
@@ -3283,16 +3283,17 @@ async function openMithaqAdminMemberEditor(person){
  const intro=document.createElement('p');intro.className='notice';intro.textContent='هذه الأداة خاصة بالمدير الرئيسي. تعدّل بيانات العضو المحدد فقط، وتحافظ على الحقول الأخرى غير الظاهرة.';content.append(intro);
  const form=document.createElement('form');form.className='mithaq-admin-full-profile-form';
  const original={...(person.details||{})};const fields=[
-  ['username','الاسم الظاهر'],['gender','الجنس'],['age','العمر'],['nationality','الجنسية'],['country','الدولة'],['city','المنطقة / المدينة'],['height','الطول'],['weight','الوزن'],['marriage_type','نوع الزواج'],['family_status','الحالة الاجتماعية'],['children','الأبناء'],['skin_color','لون البشرة'],['body_build','بنية الجسم'],['religiosity','التدين'],['prayer','الصلاة'],['smoking','التدخين'],['covering','الحجاب / اللحية'],['education','المؤهل الدراسي'],['financial_status','الوضع المادي'],['work_field','مجال العمل'],['work','العمل'],['monthly_income','الدخل الشهري'],['health','الحالة الصحية'],['partner_preferences','مواصفات الشريك'],['about','النبذة']
+  ['username','الاسم الظاهر'],['gender','الجنس'],['age','العمر'],['nationality','الجنسية'],['country','دولة الإقامة'],['city','المنطقة'],['height','الطول'],['weight','الوزن'],['marriage_type','نوع الزواج'],['family_status','الحالة الاجتماعية'],['children','الأبناء'],['skin_color','لون البشرة'],['body_build','بنية الجسم'],['religiosity','التدين'],['prayer','الصلاة'],['smoking','التدخين'],['covering','الحجاب / اللحية'],['education','المؤهل الدراسي'],['financial_status','الوضع المادي'],['work_field','مجال العمل'],['work','العمل'],['monthly_income','الدخل الشهري'],['health','الحالة الصحية'],['partner_preferences','مواصفات الشريك'],['about','النبذة']
  ];
  const controls={};
+ try{await ensureWorldCountries();await ensureWorldRegionsData();}catch(locationDataError){console.warn('MITHAQ admin editor location choices:',locationDataError);}
  const {data:changeEvents=[],error:changeEventsError}=await supabaseClient.rpc('mithaq_admin_list_profile_change_events',{p_member_id:person.id});
  if(changeEventsError)throw changeEventsError;
  fields.forEach(([key,label])=>{
   const wrap=document.createElement('label');wrap.className='field';wrap.textContent=label;
   const freeTextFields=['about','partner_preferences'];
   const choiceSets={
-   gender:['ذكر','أنثى'],age:Array.from({length:63},(_,i)=>String(i+18)),
+   gender:['wife','husband'],age:Array.from({length:63},(_,i)=>String(i+18)),
    height:Array.from({length:81},(_,i)=>String(i+130)),weight:Array.from({length:151},(_,i)=>String(i+30)),
    marriage_type:['معلن','مسيار','لا مانع من التعدد'],family_status:['أعزب','متزوج','مطلق','أرمل'],
    children:['لا يوجد','1','2','3','4','5','6 فأكثر'],
@@ -3303,14 +3304,20 @@ async function openMithaqAdminMemberEditor(person){
    financial_status:['ممتاز','جيد جداً','جيد','متوسط','محدود'],health:['جيد','ممتاز','لدي حالة صحية'],
    monthly_income:['بدون دخل','أقل من 3000','3000-5000','5000-8000','8000-12000','12000-20000','أكثر من 20000']
   };
-  const currentValue=String(key==='username'?(original.username||person.display_name||''):key==='country'?(original.country||person.country||''):key==='city'?(original.city||person.region||''):key==='marriage_type'?(person.marriage_type||original.marriage_type||''):key==='about'?(original.about??person.life_text??''):(original[key]??''));
-  const control=document.createElement(freeTextFields.includes(key)?'textarea':choiceSets[key]?'select':'input');
+  const rawGender=String(original.gender||'').trim().toLowerCase();
+  const currentValue=String(key==='username'?(original.username||person.display_name||''):key==='nationality'?(original.nationality||''):key==='country'?(original.country||person.country||''):key==='city'?(original.city||person.region||''):key==='marriage_type'?(person.marriage_type||original.marriage_type||''):key==='about'?(original.about??person.life_text??''):key==='gender'?((['wife','female','أنثى','امرأة','انثى'].includes(rawGender))?'wife':(['husband','male','ذكر','رجل'].includes(rawGender))?'husband':String(original.gender??'')):(original[key]??''));
+  const control=document.createElement(freeTextFields.includes(key)?'textarea':(choiceSets[key]||['nationality','country','city'].includes(key))?'select':'input');
   control.name=key;
   if(control.tagName==='TEXTAREA'){control.rows=key==='about'?4:3;control.value=currentValue;}
   else if(control.tagName==='SELECT'){
-   const values=[...choiceSets[key]];if(currentValue&&!values.includes(currentValue))values.unshift(currentValue);
+   let values=choiceSets[key]?[...choiceSets[key]]:[];
+   if(key==='nationality'||key==='country')values=worldCountryChoices.map(([value])=>value);
+   if(key==='city'){const countryValue=controls.country?.value||String(original.country||person.country||'');const code=worldCountryCode(countryValue);values=(worldRegionsByCode.get(code)||[]).map(region=>region.ar);}
+   if(key==='covering'){const isWoman=['wife','female','أنثى','امرأة','انثى'].includes(String(controls.gender?.value||rawGender).toLowerCase());values=isWoman?['محجبة','منقبة','غير محجبة']:['ملتحي','بدون لحية'];}
+   if(key==='gender')values=['wife','husband'];
+   if(currentValue&&!values.includes(currentValue))values.unshift(currentValue);
    const blank=document.createElement('option');blank.value='';blank.textContent='اختر';control.append(blank);
-   values.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;control.append(option);});control.value=currentValue;
+   values.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=key==='gender'?(value==='wife'?'أنثى':value==='husband'?'ذكر':value):value;control.append(option);});control.value=currentValue;
   }else{control.type='text';control.value=currentValue;control.maxLength=500;}
   controls[key]=control;wrap.append(control);
   const eventKeys=key==='username'?['username','display_name']:key==='about'?['about','life_text']:key==='city'?['city','region']:key==='country'?['country']: [key];
@@ -3324,6 +3331,7 @@ async function openMithaqAdminMemberEditor(person){
   });
   form.append(wrap);
  });
+ controls.country?.addEventListener('change',()=>{const select=controls.city;if(!select)return;const current=select.value;select.replaceChildren(new Option('اختر',''));const code=worldCountryCode(controls.country.value);const regions=(worldRegionsByCode.get(code)||[]).slice().sort((a,b)=>String(a.ar).localeCompare(String(b.ar),'ar'));regions.forEach(region=>select.append(new Option(region.ar,region.ar)));if(current&&!regions.some(region=>region.ar===current))select.append(new Option(current,current));select.value=regions.some(region=>region.ar===current)?current:'';});
  const status=document.createElement('p');status.className='notice';status.setAttribute('aria-live','polite');
  const actions=document.createElement('div');actions.className='row';
  const save=document.createElement('button');save.type='submit';save.className='primary';save.textContent='حفظ التعديلات';
@@ -4998,7 +5006,7 @@ async function showChatMemberProfile(requestedUserId=activeChatUser,requestedNam
   const appendMemberReviewMark=(host,fieldKey)=>{const matches=change=>change.field_key===fieldKey||(['city','region'].includes(fieldKey)&&['city','region'].includes(change.field_key))||(fieldKey==='username'&&change.field_key==='display_name')||(fieldKey==='about'&&change.field_key==='life_text');
    const adminEvent=adminReviewEvents.find(matches);if(adminEvent){const mark=document.createElement('div');mark.className='mithaq-admin-field-change';mark.style.cssText='margin-top:7px;padding:8px 10px;border:1px solid #e7b8c7;border-radius:10px;background:#fff5f8;color:#8a3150;font-size:12px;line-height:1.7';const text=document.createElement('span');text.textContent='🔔 تعديل إداري: من «'+(adminEvent.old_value??'فارغ')+'» إلى «'+(adminEvent.new_value??'فارغ')+'»';mark.append(text);if(!adminEvent.notification_sent_at){const send=document.createElement('button');send.type='button';send.className='secondary';send.textContent='إرسال إشعار للعضو';send.style.cssText='display:block;margin-top:6px;padding:6px 10px;font-size:12px';send.addEventListener('click',async()=>{send.disabled=true;const {error}=await supabaseClient.rpc('mithaq_admin_send_profile_change_notice',{p_event_id:adminEvent.id});if(error){send.disabled=false;text.textContent+=' — تعذر الإرسال: '+error.message;return;}adminEvent.notification_sent_at=new Date().toISOString();send.textContent='تم إرسال الإشعار';});mark.append(send);}else{const sent=document.createElement('small');sent.textContent='تم إرسال الإشعار للعضو';mark.append(sent);}host.append(mark);return;}
    const event=memberReviewEvents.find(matches);if(!event)return;const mark=document.createElement('div');mark.className='mithaq-member-review-mark';mark.style.cssText='margin-top:7px;padding:8px 10px;border:1px solid #e7b8c7;border-radius:10px;background:#fff5f8;color:#8a3150;font-size:12px;line-height:1.7';const text=document.createElement('span');text.textContent='🔔 حدّثت الإدارة هذه المعلومة؛ يرجى مراجعتها.';const ack=document.createElement('button');ack.type='button';ack.className='secondary';ack.textContent='راجعت المعلومة';ack.style.cssText='display:block;margin-top:6px;padding:6px 10px;font-size:12px';ack.addEventListener('click',async()=>{ack.disabled=true;const {data,error}=await supabaseClient.rpc('mithaq_member_ack_profile_change',{p_event_id:event.id});if(error||!data){ack.disabled=false;text.textContent='تعذر تأكيد المراجعة. حاول مرة أخرى.';return;}mark.remove();memberReviewEvents=memberReviewEvents.filter(item=>item.id!==event.id);});mark.append(text,ack);host.append(mark);};
-  const basicCard=document.createElement('section');basicCard.className='mithaq-profile-meta';const basicTitle=document.createElement('h3');basicTitle.textContent='المعلومات الأساسية';basicCard.append(basicTitle);MITHAQ_PROFILE_SCHEMA.basic.forEach(field=>{let value=mithaqProfileValue(details,field);if(field.key==='country')value=worldArabicCountryValue(profile.country||value);if(field.key==='city')value=worldArabicRegionValue(profile.country||details.country,profile.region||value||'');if(field.key==='marriage_type')value=profile.marriage_type||value;if(value===undefined||value===null||String(value).trim()==='')return;const line=document.createElement('div');line.className='mithaq-profile-meta-row';const key=document.createElement('span');key.textContent=mithaqProfileLabel(field,details.gender);const val=document.createElement('strong');val.textContent=String(value);line.append(key,val);appendMemberReviewMark(line,field.key);basicCard.append(line);});content.append(basicCard);
+  const basicCard=document.createElement('section');basicCard.className='mithaq-profile-meta';const basicTitle=document.createElement('h3');basicTitle.textContent='المعلومات الأساسية';basicCard.append(basicTitle);MITHAQ_PROFILE_SCHEMA.basic.forEach(field=>{let value=mithaqProfileValue(details,field);if(field.key==='country')value=worldArabicCountryValue(profile.country||value);if(field.key==='city')value=worldArabicRegionValue(profile.country||details.country,profile.region||value||'');if(field.key==='marriage_type')value=profile.marriage_type||value;if((value===undefined||value===null||String(value).trim()==='')&&!adminReviewEvents.some(change=>change.field_key===field.key)&&!memberReviewEvents.some(change=>change.field_key===field.key))return;const line=document.createElement('div');line.className='mithaq-profile-meta-row';const key=document.createElement('span');key.textContent=mithaqProfileLabel(field,details.gender);const val=document.createElement('strong');val.textContent=(value===undefined||value===null||String(value).trim()==='')?'غير محدد':String(value);line.append(key,val);appendMemberReviewMark(line,field.key);basicCard.append(line);});content.append(basicCard);
   const actionsPanel=document.createElement('section');actionsPanel.className='mithaq-profile-actions-panel';
   const actionStatus=document.createElement('p');actionStatus.className='mithaq-profile-action-status';actionStatus.setAttribute('aria-live','polite');
   const makeProfileActionIcon=(kind)=>{
@@ -5073,7 +5081,7 @@ async function showChatMemberProfile(requestedUserId=activeChatUser,requestedNam
    return String(value);
   };
   const addSection=(title,entries)=>{
-   const rows=entries.filter(([,v])=>formatValue(v)!=='');
+   const rows=entries.filter(([,v,fieldKey])=>formatValue(v)!==''||(fieldKey&&(adminReviewEvents.some(change=>change.field_key===fieldKey)||memberReviewEvents.some(change=>change.field_key===fieldKey))));
    if(!rows.length)return;
    const section=document.createElement('section');section.className='mithaq-full-member-profile-section';
    const h=document.createElement('h3');h.textContent=title;section.append(h);
