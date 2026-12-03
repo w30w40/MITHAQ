@@ -1812,7 +1812,7 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
           <label>مجال العمل <select id="entryWorkField" required><option value="">إختر ..</option><option>لا أعمل</option><option>القطاع الحكومي</option><option>القطاع الخاص</option><option>أعمال حرة</option><option>التعليم</option><option>الصحة</option><option>الهندسة</option><option>التجارة</option><option>إدارة وأعمال</option><option>شيء آخر</option></select></label>
           <label>الوظيفة <input id="entryWork" required placeholder="ادخل الوظيفة"></label>
           <label>الدخل الشهري <select id="entryMonthlyIncome" required><option value="">اختر الدخل الشهري</option></select><small class="muted"></small></label>
-          <label>الحالة الصحية <input id="entryHealth" maxlength="120" required placeholder="مثال: بصحة جيدة، أو اكتب الحالة التي ترغب بإظهارها"></label>
+          <label>الحالة الصحية <select id="entryHealth" required><option value="">اختر الحالة الصحية</option><option>بصحة جيدة والحمد لله</option><option>لدي حالة صحية مزمنة</option><option>لدي حالة صحية مؤقتة</option><option>لدي إعاقة حركية</option><option>لدي إعاقة سمعية</option><option>لدي إعاقة بصرية</option><option>أحتاج إلى متابعة صحية</option><option>أخرى</option><option>لا أرغب بالإفصاح</option></select></label>
         </section>
         <section class="wizard-panel" data-step-panel="4" hidden>
           
@@ -1926,7 +1926,7 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
 <label>الطول (سم)<input id="mithaqHeightFilter" type="number" min="100" max="230" placeholder="أي طول"></label>
 <label>الوزن (كجم)<input id="mithaqWeightFilter" type="number" min="30" max="250" placeholder="أي وزن"></label>
 <label>الجنس<select id="mithaqGenderFilter" aria-label="تصفية الأعضاء حسب الجنس"><option value="all">الكل</option><option value="female">الإناث</option><option value="male">الذكور</option></select></label>
-<label id="mithaqHealthFilterWrap" hidden>الحالة الصحية<select id="mithaqHealthFilter" aria-label="تصفية الأعضاء حسب الحالة الصحية"><option value="all">الكل</option><option value="بصحة جيدة والحمد لله">بصحة جيدة والحمد لله</option><option value="لدي حالة صحية وأفضل توضيحها لاحقاً">لدي حالة صحية</option></select></label>
+<label id="mithaqHealthFilterWrap" hidden>الحالة الصحية<select id="mithaqHealthFilter" aria-label="تصفية الأعضاء حسب الحالة الصحية"><option value="all">الكل</option><option value="بصحة جيدة والحمد لله">بصحة جيدة والحمد لله</option><option value="لدي حالة صحية مزمنة">لدي حالة صحية مزمنة</option><option value="لدي حالة صحية مؤقتة">لدي حالة صحية مؤقتة</option><option value="لدي إعاقة حركية">لدي إعاقة حركية</option><option value="لدي إعاقة سمعية">لدي إعاقة سمعية</option><option value="لدي إعاقة بصرية">لدي إعاقة بصرية</option><option value="أحتاج إلى متابعة صحية">أحتاج إلى متابعة صحية</option><option value="أخرى">أخرى</option><option value="لا أرغب بالإفصاح">لا أرغب بالإفصاح</option></select></label>
 <label>حالة الاتصال<select id="mithaqPresenceFilter"><option value="all">كل الأعضاء</option><option value="online">المتصلون الآن</option><option value="offline">غير المتصلين</option></select></label>
 <label>نوع الزواج<select id="mithaqMarriageFilter"><option value="all">كل الأنواع</option><option value="معلن">الزواج المعلن</option><option value="مسيار">زواج المسيار</option><option value="الوحيدة">الوحيدة</option><option value="لا مانع من التعدد">لا مانع من التعدد</option></select></label>
 <label>الحالة العائلية<select id="mithaqFamilyFilter"><option value="all">لا يهم</option><option>أعزب</option><option>آنسة</option><option>متزوج</option><option>مطلقة</option><option>أرمل</option><option>أرملة</option></select></label>
@@ -3279,7 +3279,7 @@ async function openMithaqAdminMemberEditor(person){
    religiosity:['ملتزم','متدين','متوسط','أفضل عدم التحديد'],prayer:['محافظ','غالباً','أحياناً','لا أصلي'],
    smoking:['غير مدخن','مدخن','أحياناً'],covering:['محجبة','منتقبة','غير محجبة','لحية','بدون لحية'],
    education:['ابتدائي','متوسط','ثانوي','دبلوم','جامعي','دراسات عليا'],
-   financial_status:['ممتاز','جيد جداً','جيد','متوسط','محدود'],health:['جيد','ممتاز','لدي حالة صحية'],
+   financial_status:['ممتاز','جيد جداً','جيد','متوسط','محدود'],health:["بصحة جيدة والحمد لله","لدي حالة صحية مزمنة","لدي حالة صحية مؤقتة","لدي إعاقة حركية","لدي إعاقة سمعية","لدي إعاقة بصرية","أحتاج إلى متابعة صحية","أخرى","لا أرغب بالإفصاح"],
    monthly_income:['بدون دخل','أقل من 3000','3000-5000','5000-8000','8000-12000','12000-20000','أكثر من 20000']
   };
   const rawGender=String(original.gender||'').trim().toLowerCase();
