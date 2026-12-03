@@ -1740,20 +1740,20 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
       <h1 id="wizardHeading" class="entry-heading">تسجيل زوجة</h1>
       <form id="entryCreateForm" novalidate>
         <section class="wizard-panel" data-step-panel="1">
-          <h2>معلومات تسجيل الدخول</h2>
+          
           <label>اسم المستخدم <b class="required-star">*</b><input id="entryUsername" type="text" maxlength="50" required autocomplete="username" placeholder="أدخل اسم المستخدم الخاص بك"></label>
           <p id="entryUsernameFeedback" class="username-feedback" role="status" aria-live="polite" hidden></p>
           <label>كلمة المرور <b class="required-star">*</b><input id="entrySignupPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="كلمة المرور"></label>
           <label>تأكيد كلمة المرور <b class="required-star">*</b><input id="entrySignupConfirm" type="password" minlength="8" required autocomplete="new-password" placeholder="إعادة كتابة كلمة المرور"></label>
           <label>البريد الإلكتروني <b class="required-star">*</b><input id="entrySignupEmail" type="email" required autocomplete="email" placeholder="أدخل بريدك الإلكتروني"></label>
-          <h2>الحالة الاجتماعية</h2>
+          
           
           <label>الحالة العائلية <b class="required-star">*</b><select id="entryFamilyStatus" required><option value="">إختر ..</option><option>آنسة</option><option>مطلقة</option><option>أرملة</option></select></label>
           
           <label>عدد الأطفال <b class="required-star">*</b><select id="entryChildren" required><option value="">إختر ..</option><option>بدون أطفال</option><option>طفل واحد</option><option>طفلان</option><option>3</option><option>4</option><option>5</option><option>6 أو أكثر</option></select></label>
         </section>
         <section class="wizard-panel" data-step-panel="2" hidden>
-          <h2>الجنسية والإقامة والمنطقة والمواصفات الأساسية</h2>
+          
           <label>الجنسية <b class="required-star">*</b><select id="entryNationality" required><option value="">جارٍ تحميل دول العالم...</option></select></label>
           <label>مكان الإقامة <b class="required-star">*</b><select id="entryCountry" required><option value="">جارٍ تحميل دول العالم...</option></select></label>
           <label>المنطقة <b class="required-star">*</b><select id="entryCity" required><option value="">اختر دولة الإقامة أولاً</option></select></label>
@@ -1763,34 +1763,34 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
           <label>نوع الزواج <b class="required-star">*</b><select id="entryMarriageType" required><option value="">إختر ..</option><option>الوحيدة</option><option>لا مانع من التعدد</option></select></label>
           
           
-          <small class="muted">تظهر المناطق الإدارية باللغة العربية حسب دولة الإقامة.</small>
-          <p class="notice">الدين: للمسلمين فقط</p>
+          <small class="muted"></small>
+          <p class="notice"></p>
           
-          <h2>مواصفاتك</h2>
+          
           
           
           <label>لون البشرة <b class="required-star">*</b><select id="entrySkin" required><option value="">إختر ..</option><option>أبيض</option><option>حنطي</option><option>أسمر فاتح</option><option>أسمر</option><option>داكن</option></select></label>
           <label>بنية الجسم <b class="required-star">*</b><select id="entryBuild" required><option value="">إختر ..</option><option>نحيف</option><option>متوسط</option><option>رياضي</option><option>ممتلئ</option><option>ممتلئ جداً</option></select></label>
         </section>
         <section class="wizard-panel" data-step-panel="3" hidden>
-          <h2>الالتزام الديني</h2>
+          
           <label>التدين <b class="required-star">*</b><select id="entryReligiosity" required><option value="">إختر ..</option><option>متدين</option><option>ملتزم</option><option>متوسط التدين</option><option>أفضل الالتزام</option></select></label>
           <label>الصلاة <b class="required-star">*</b><select id="entryPrayer" required><option value="">إختر ..</option><option>أصلي دائماً</option><option>أصلي غالباً</option><option>أحياناً</option><option>لا أصلي</option></select></label>
           <label>التدخين <b class="required-star">*</b><select id="entrySmoking" required><option value="">إختر ..</option><option>لا أدخن</option><option>أدخن</option><option>أحياناً</option></select></label>
           <label><span id="entryCoveringLabel">الحجاب</span> <b class="required-star">*</b><select id="entryCovering" required><option value="">إختر ..</option><option>محجبة</option><option>منقبة</option><option>غير محجبة</option></select></label>
-          <h2>الدراسة والعمل</h2>
+          
           <label>المستوى التعليمي <b class="required-star">*</b><select id="entryEducation" required><option value="">إختر ..</option><option>أمي</option><option>ابتدائي</option><option>إعدادي</option><option>ثانوي</option><option>دبلوم</option><option>جامعي</option><option>دراسات عليا</option></select></label>
           <label>الوضع المادي <b class="required-star">*</b><select id="entryFinancial" required><option value="">إختر ..</option><option>محدود</option><option>متوسط</option><option>جيد</option><option>ميسور</option><option>ممتاز</option></select></label>
           <label>مجال العمل <b class="required-star">*</b><select id="entryWorkField" required><option value="">إختر ..</option><option>لا أعمل</option><option>القطاع الحكومي</option><option>القطاع الخاص</option><option>أعمال حرة</option><option>التعليم</option><option>الصحة</option><option>الهندسة</option><option>التجارة</option><option>إدارة وأعمال</option><option>شيء آخر</option></select></label>
           <label>الوظيفة <b class="required-star">*</b><input id="entryWork" required placeholder="ادخل الوظيفة"></label>
-          <label>الدخل الشهري <b class="required-star">*</b><select id="entryMonthlyIncome" required><option value="">اختر الدخل الشهري</option></select><small class="muted">تُعرض شرائح الدخل بعملة بلد الإقامة، والقيم تقريبية.</small></label>
+          <label>الدخل الشهري <b class="required-star">*</b><select id="entryMonthlyIncome" required><option value="">اختر الدخل الشهري</option></select><small class="muted"></small></label>
           <label>الحالة الصحية <b class="required-star">*</b><input id="entryHealth" maxlength="120" required placeholder="مثال: بصحة جيدة، أو اكتب الحالة التي ترغب بإظهارها"></label>
         </section>
         <section class="wizard-panel" data-step-panel="4" hidden>
-          <h2>مواصفات شريك حياتك</h2>
-          <label>مواصفات الشريك الذي ترغب الارتباط به <textarea id="entryPartner" placeholder="اكتب مواصفات الشريك بحرية وبما يناسبك"></textarea></label>
-          <h2>تحدث عن نفسك</h2>
-          <label>نبذة عنك <textarea id="entryAbout" placeholder="اكتب نبذة عن نفسك بحرية"></textarea></label>
+          
+          <label><textarea id="entryPartner" placeholder="اكتب مواصفات الشريك بحرية وبما يناسبك"></textarea></label>
+          
+          <label><textarea id="entryAbout" placeholder="اكتب نبذة عن نفسك بحرية"></textarea></label>
         </section>
         <div class="wizard-actions">
           <button id="entryBack" class="wizard-back" type="button" hidden>السابق</button>
@@ -3745,7 +3745,7 @@ async function refreshProfileAccess(){
   input.id='edit_'+key;input.dataset.profileKey=key;
   if(key==='monthly_income'){
    populateMithaqIncomeOptions(input,meta.country||'',meta[key]??'');
-   const hint=document.createElement('small');hint.className='muted';hint.textContent='تُعرض شرائح الدخل بعملة بلد الإقامة، والقيم تقريبية.';wrap.append(caption,input,hint);
+   const hint=document.createElement('small');hint.className='muted';hint.textContent='';wrap.append(caption,input,hint);
   }else if(input.tagName==='SELECT'){
    const choices=choiceMap[key]||(key==='age'?rangeChoices(18,100):key==='weight'?rangeChoices(40,210):rangeChoices(130,210));
    addProfileSelect(input,choices,meta[key]??'');wrap.append(caption,input);
