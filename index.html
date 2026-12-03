@@ -2393,11 +2393,15 @@ async function checkMithaqUsername(showAvailable=true){
  return String(data||'');
 }
 document.getElementById('entryUsername')?.addEventListener('input',()=>{
+ // Invalidate every older async response immediately, so a stale "available"
+ // result can never overwrite the current input's validation message.
+ mithaqUsernameCheckSequence++;
  if(mithaqUsernameCheckTimer)clearTimeout(mithaqUsernameCheckTimer);
- const input=document.getElementById('entryUsername'),count=usernameCharacterCount(input.value);
- if(!input.value.trim()){showUsernameFeedback('');return;}
+ const input=document.getElementById('entryUsername'),value=input.value.trim(),count=usernameCharacterCount(value);
+ if(!value){showUsernameFeedback('');return;}
  if(count>14){showUsernameFeedback('اسم المستخدم تجاوز 14 حرفاً.','error');return;}
  if(count<3){showUsernameFeedback('');return;}
+ if(!/^[\\p{L}0-9_]+$/u.test(value)){showUsernameFeedback('استخدم الحروف والأرقام والشرطة السفلية فقط.','error');return;}
  mithaqUsernameCheckTimer=setTimeout(()=>{checkMithaqUsername(true);},350);
 });
 function validateWizardStep(stepNumber=currentWizardStep){
