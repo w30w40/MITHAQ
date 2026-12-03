@@ -383,6 +383,30 @@ body.authenticated nav button:nth-child(4n+2),body.authenticated .member-drawer 
 body.authenticated nav button:nth-child(4n+3),body.authenticated .member-drawer button:nth-child(4n+3){background:#f3efff;color:#65518f;border-color:#ddd3f3}
 body.authenticated nav button:nth-child(4n),body.authenticated .member-drawer button:nth-child(4n){background:#eff9f3;color:#34775a;border-color:#d0e8d8}
 @media(max-width:520px){#entrySignupForm .wizard-panel{padding:16px 12px;margin:16px 0}}
+
+/* Visual-only registration polish: typography, control sizing and pink/white colours. No layout, fields or behaviour changes. */
+#entryGate{background:#fff8fb;color:#493640}
+#entrySignupForm .entry-heading{font-size:23px!important;color:#a83d6b!important}
+#entrySignupForm .wizard-progress{margin-bottom:24px}
+#entrySignupForm .wizard-track{background:#f1d5e1!important;height:5px}
+#entrySignupForm .wizard-step{width:42px;height:42px;font-size:17px;background:#f4e1e9;color:#8f4564}
+#entrySignupForm .wizard-step.active,#entrySignupForm .wizard-step.done{background:#c34d82;color:#fff}
+#entrySignupForm .wizard-panel{background:#fff9fc!important;border-color:#efd2df!important}
+#entrySignupForm .wizard-panel h2{font-size:19px!important;color:#a83d6b!important;border-bottom-color:#efd2df!important}
+#entrySignupForm .wizard-panel>label{font-size:16px!important;line-height:1.55;color:#493640;margin-bottom:18px}
+#entrySignupForm .wizard-panel input:not([type=checkbox]),#entrySignupForm .wizard-panel select,#entrySignupForm .wizard-panel textarea{height:54px;min-height:54px;margin-top:9px;padding:10px 13px;font-size:16px!important;color:#493640!important;background:#fff!important;border-color:#e4bfd0!important}
+#entrySignupForm .wizard-panel textarea{height:110px;min-height:110px}
+#entrySignupForm .field-help{background:#fff0f6;color:#604454;font-size:14px;padding:14px 16px}
+#entrySignupForm .field-help li::marker{color:#c34d82}
+#entrySignupForm .wizard-actions .entry-submit{background:#c34d82!important;color:#fff!important;font-size:16px;padding:13px 26px;min-height:48px}
+#entrySignupForm .wizard-back{background:#f8e8ef!important;color:#a83d6b!important;font-size:16px;padding:13px 24px;min-height:48px}
+@media(max-width:520px){
+ #entrySignupForm .wizard-panel{padding:15px 12px!important;margin:14px 0!important}
+ #entrySignupForm .wizard-panel>label{font-size:15px!important;margin-bottom:17px}
+ #entrySignupForm .wizard-panel input:not([type=checkbox]),#entrySignupForm .wizard-panel select,#entrySignupForm .wizard-panel textarea{height:52px;min-height:52px;font-size:15px!important;padding:9px 12px}
+ #entrySignupForm .wizard-panel textarea{height:105px;min-height:105px}
+ #entrySignupForm .wizard-step{width:38px;height:38px;font-size:16px}
+}
 </style>
 
 <style id="mithaq-profile-responsive-fix">
