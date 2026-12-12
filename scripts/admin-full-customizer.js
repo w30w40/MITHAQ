@@ -50,10 +50,10 @@ function build(){
  panel.querySelector('#mcPreview').addEventListener('click',()=>{settings[selected]=readForm();apply(catalog.find(x=>x.key===selected),settings[selected]);panel.querySelector('#mcStatus').textContent='تم تطبيق المعاينة على هذه الصفحة فقط؛ احفظ لنشرها.';});
  panel.querySelector('#mcSave').addEventListener('click',async()=>{
   const status=panel.querySelector('#mcStatus');const button=panel.querySelector('#mcSave');
-  if(!window.supabaseClient){status.textContent='تعذر الاتصال بقاعدة البيانات.';return;}
-  if(!window.isMithaqPrimaryAdmin){status.textContent='الحفظ متاح للمدير الرئيسي فقط.';return;}
+  if(!supabaseClient){status.textContent='تعذر الاتصال بقاعدة البيانات.';return;}
+  if(!isMithaqPrimaryAdmin){status.textContent='الحفظ متاح للمدير الرئيسي فقط.';return;}
   button.disabled=true;status.textContent='جارٍ حفظ الإعداد...';
-  const value=readForm();const {data,error}=await window.supabaseClient.rpc('mithaq_admin_save_ui_setting',{p_key:selected,p_value:value});
+  const value=readForm();const {data,error}=await supabaseClient.rpc('mithaq_admin_save_ui_setting',{p_key:selected,p_value:value});
   button.disabled=false;if(error){status.textContent='تعذر الحفظ: '+error.message;return;}
   settings[selected]=value;apply(catalog.find(x=>x.key===selected),value);status.textContent='تم حفظ الإعداد في قاعدة البيانات. وقت الحفظ: '+new Date(data).toLocaleString('ar');
  });
@@ -61,7 +61,7 @@ function build(){
   const status=panel.querySelector('#mcStatus');const button=panel.querySelector('#mcSave');
   const value={...defaults};panel.querySelector('#mcColor').value='';panel.querySelector('#mcBg').value='';panel.querySelector('#mcFont').value='';panel.querySelector('#mcWidth').value='';panel.querySelector('#mcHeight').value='';panel.querySelector('#mcRadius').value='';panel.querySelector('#mcBorder').value='';panel.querySelector('#mcX').value='0';panel.querySelector('#mcY').value='0';panel.querySelector('#mcVisible').value='true';panel.querySelector('#mcLabel').value='';
   settings[selected]=value;apply(catalog.find(x=>x.key===selected),value);
-  const {error}=await window.supabaseClient.rpc('mithaq_admin_save_ui_setting',{p_key:selected,p_value:value});
+  const {error}=await supabaseClient.rpc('mithaq_admin_save_ui_setting',{p_key:selected,p_value:value});
   status.textContent=error?'تعذر استعادة الافتراضي: '+error.message:'تمت استعادة الإعداد الافتراضي وحفظه.';
  });
  fill();
@@ -69,8 +69,8 @@ function build(){
 async function load(){
  if(!document.getElementById('mithaqFullCustomizer'))build();
  const status=document.getElementById('mcStatus');
- if(!window.supabaseClient||!window.isMithaqPrimaryAdmin){if(status)status.textContent='المحرر متاح للمدير الرئيسي فقط.';return;}
- const {data,error}=await window.supabaseClient.rpc('mithaq_admin_list_ui_settings');
+ if(!supabaseClient||!isMithaqPrimaryAdmin){if(status)status.textContent='المحرر متاح للمدير الرئيسي فقط.';return;}
+ const {data,error}=await supabaseClient.rpc('mithaq_admin_list_ui_settings');
  if(error){if(status)status.textContent='تعذر تحميل الإعدادات: '+error.message;return;}
  settings={};(data||[]).forEach(row=>settings[row.setting_key]=row.setting_value||{});
  applyAll();
