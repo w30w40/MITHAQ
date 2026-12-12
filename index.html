@@ -2465,7 +2465,7 @@ async function loadMithaqPremiumContactsAdmin(){
  const host=document.getElementById('mithaqPremiumContactsAdminList');
  if(!panel||!host||!status)return;
  const allowed=await refreshMithaqAdminAccess();
- panel.hidden=!(allowed&&isMithaqAdmin);
+ panel.hidden=!(allowed&&isMithaqPrimaryAdmin);
  if(panel.hidden)return;
  status.textContent='جارٍ تحميل أرقام التواصل...';host.replaceChildren();
  const {data,error}=await supabaseClient.rpc('mithaq_premium_contacts_admin');
@@ -3344,7 +3344,7 @@ document.getElementById('mithaqAdminOpenMemberEditor')?.addEventListener('click'
 
 async function loadMithaqSiteAnalytics(){
  const status=document.getElementById('mithaqAnalyticsStatus'),host=document.getElementById('mithaqAnalyticsStats');if(!status||!host)return;
- const allowed=await refreshMithaqAdminAccess();if(!allowed||!isMithaqAdmin){status.textContent='هذه الصفحة مخصصة للمشرف الرئيسي فقط.';host.replaceChildren();show('home',true);return;}
+ const allowed=await refreshMithaqAdminAccess();if(!allowed||!isMithaqPrimaryAdmin){status.textContent='هذه الصفحة مخصصة للمدير الرئيسي فقط.';host.replaceChildren();show('home',true);return;}
  status.textContent='جارٍ تحميل الإحصائيات...';host.replaceChildren();
  const {data,error}=await supabaseClient.rpc('mithaq_admin_site_analytics');if(error){status.textContent='تعذر تحميل الإحصائيات: '+error.message;return;}
  [['إجمالي الزيارات',data.total_visits],['الزوار الفريدون',data.unique_visitors],['زوار لم ينشئوا حساباً',data.guest_visitors],['زوار لديهم حساب',data.registered_visitors],['زيارات اليوم',data.visits_today],['زوار اليوم',data.visitors_today],['إجمالي الحسابات المنشأة',data.registered_accounts],['حسابات جديدة اليوم',data.new_accounts_today]].forEach(([label,value])=>host.append(mithaqAdminStat(label,value)));
@@ -3449,14 +3449,14 @@ async function loadMithaqAdminPanel(){
  if(!await refreshMithaqAdminAccess()){status.textContent='هذه الصفحة مخصصة للمشرف المعتمد فقط.';statsHost.replaceChildren();membersHost.replaceChildren();return;}
  status.textContent='جارٍ تحميل بيانات الإدارة...';
  statsHost.replaceChildren();membersHost.replaceChildren();
- await Promise.all([loadMithaqPremiumContactsAdmin(),loadMithaqModeratorManagement(),loadMithaqPremiumSubscriptionsAdmin(),loadManagedProfilesAdmin()]);
+ if(isMithaqPrimaryAdmin)await Promise.all([loadMithaqPremiumContactsAdmin(),loadMithaqModeratorManagement(),loadMithaqPremiumSubscriptionsAdmin(),loadManagedProfilesAdmin()]);
  const reportsHost=document.getElementById('mithaqAdminReports');
- const statsCall=isMithaqAdmin?supabaseClient.rpc('mithaq_admin_stats'):Promise.resolve({data:null,error:null});
- const peopleCall=isMithaqAdmin?supabaseClient.rpc('mithaq_admin_list_members'):supabaseClient.rpc('mithaq_moderator_list_members');
- const reportsCall=isMithaqAdmin?supabaseClient.rpc('mithaq_admin_member_reports'):supabaseClient.rpc('mithaq_moderator_member_reports');
+ const statsCall=isMithaqPrimaryAdmin?supabaseClient.rpc('mithaq_admin_stats'):Promise.resolve({data:null,error:null});
+ const peopleCall=isMithaqPrimaryAdmin?supabaseClient.rpc('mithaq_admin_list_members'):supabaseClient.rpc('mithaq_moderator_list_members');
+ const reportsCall=isMithaqPrimaryAdmin?supabaseClient.rpc('mithaq_admin_member_reports'):supabaseClient.rpc('mithaq_moderator_member_reports');
  const [{data:stats,error:statsError},{data:people,error:peopleError},{data:reports,error:reportsError}]=await Promise.all([statsCall,peopleCall,reportsCall]);
  if(statsError){status.textContent='تعذر تحميل الإحصائيات: '+statsError.message;return;}
- if(isMithaqAdmin&&stats){
+ if(isMithaqPrimaryAdmin&&stats){
   statsHost.hidden=false;
   statsHost.append(
    mithaqAdminStat('إجمالي الحسابات',stats.members_total),
@@ -3502,10 +3502,10 @@ async function loadMithaqAdminPanel(){
   const reviewState=document.createElement('span');reviewState.textContent=person.bio_review_status==='approved'?'النبذة معتمدة':person.bio_review_status==='rejected'?'النبذة مرفوضة':'النبذة بانتظار المراجعة';
   const approve=document.createElement('button');approve.type='button';approve.className='primary';approve.textContent='اعتماد النبذة';
   approve.disabled=person.bio_review_status==='approved';
-  approve.addEventListener('click',async()=>{approve.disabled=true;const {error}=await supabaseClient.rpc(isMithaqAdmin?'mithaq_admin_review_bio':'mithaq_moderator_review_bio',{p_user_id:person.id,p_approve:true});if(error){status.textContent='تعذر اعتماد النبذة: '+error.message;approve.disabled=false;return;}await loadMithaqAdminPanel();});
+  approve.addEventListener('click',async()=>{approve.disabled=true;const {error}=await supabaseClient.rpc(isMithaqPrimaryAdmin?'mithaq_admin_review_bio':'mithaq_moderator_review_bio',{p_user_id:person.id,p_approve:true});if(error){status.textContent='تعذر اعتماد النبذة: '+error.message;approve.disabled=false;return;}await loadMithaqAdminPanel();});
   const reject=document.createElement('button');reject.type='button';reject.className='secondary';reject.textContent='رفض النبذة';
   reject.disabled=person.bio_review_status==='rejected';
-  reject.addEventListener('click',async()=>{if(!confirm('رفض النبذة وإخفاء الملف من قائمة الأعضاء؟'))return;reject.disabled=true;const {error}=await supabaseClient.rpc(isMithaqAdmin?'mithaq_admin_review_bio':'mithaq_moderator_review_bio',{p_user_id:person.id,p_approve:false});if(error){status.textContent='تعذر رفض النبذة: '+error.message;reject.disabled=false;return;}await loadMithaqAdminPanel();});
+  reject.addEventListener('click',async()=>{if(!confirm('رفض النبذة وإخفاء الملف من قائمة الأعضاء؟'))return;reject.disabled=true;const {error}=await supabaseClient.rpc(isMithaqPrimaryAdmin?'mithaq_admin_review_bio':'mithaq_moderator_review_bio',{p_user_id:person.id,p_approve:false});if(error){status.textContent='تعذر رفض النبذة: '+error.message;reject.disabled=false;return;}await loadMithaqAdminPanel();});
   review.append(reviewState,approve,reject);
   const btn=document.createElement('button');btn.type='button';btn.className=person.account_status==='suspended'?'primary':'secondary';
   btn.textContent=person.account_status==='suspended'?'إعادة التفعيل':'تعليق العضوية';
@@ -3513,7 +3513,7 @@ async function loadMithaqAdminPanel(){
    const next=person.account_status==='suspended'?'active':'suspended';
    if(!confirm(next==='suspended'?'هل تريد تعليق هذه العضوية؟':'هل تريد إعادة تفعيل هذه العضوية؟'))return;
    btn.disabled=true;
-   const {error}=await supabaseClient.rpc(isMithaqAdmin?'mithaq_admin_set_account_status':'mithaq_moderator_set_account_status',{p_user_id:person.id,p_status:next});
+   const {error}=await supabaseClient.rpc(isMithaqPrimaryAdmin?'mithaq_admin_set_account_status':'mithaq_moderator_set_account_status',{p_user_id:person.id,p_status:next});
    if(error){status.textContent='تعذر تغيير حالة الحساب: '+error.message;btn.disabled=false;return;}
    status.textContent=next==='suspended'?'تم تعليق العضوية.':'تمت إعادة تفعيل العضوية.';
    await loadMithaqAdminPanel();
@@ -3529,7 +3529,7 @@ async function loadMithaqModeratorManagement(){
  const host=document.getElementById('mithaqModeratorList');
  if(!panel||!status||!select||!host)return;
  const allowed=await refreshMithaqAdminAccess();
- panel.hidden=!(allowed&&isMithaqAdmin);
+ panel.hidden=!(allowed&&isMithaqPrimaryAdmin);
  if(panel.hidden)return;
  status.textContent='جارٍ تحميل قائمة المشرفين...';host.replaceChildren();
  const [{data:moderators,error:moderatorError},{data:candidates,error:candidateError},{data:{session}}]=await Promise.all([
@@ -3581,7 +3581,7 @@ async function loadMithaqPremiumSubscriptionsAdmin(){
  const select=document.getElementById('mithaqSubscriptionMember');
  if(!panel||!status||!host||!select)return;
  const allowed=await refreshMithaqAdminAccess();
- panel.hidden=!(allowed&&isMithaqAdmin);
+ panel.hidden=!(allowed&&isMithaqPrimaryAdmin);
  if(panel.hidden)return;
  status.textContent='جارٍ تحميل العضويات...';host.replaceChildren();
  const [{data:subscriptions,error:subscriptionError},{data:members,error:memberError}]=await Promise.all([
