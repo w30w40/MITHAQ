@@ -6,7 +6,9 @@ const PROTECTED=/^(settingsSignOut|mithaqAdminSignOut|.*(?:Report|Block|Safety|D
 let settings={},catalog=[],selected='',loading=false;
 const $=(s,r=document)=>r.querySelector(s);
 const safeColor=v=>!v||/^#[0-9a-f]{3,8}$/i.test(v)||/^rgba?\([0-9.,%\s]+\)$/i.test(v)||/^(transparent|currentColor)$/i.test(v);
-const safeSize=v=>!v||/^-?\d{1,4}(\.\d{1,2})?(px|rem|em|%|vh|vw)$/.test(v);\nconst safeSpacing=v=>!v||/^-?\d{1,4}(px|rem|em|%)(\s+-?\d{1,4}(px|rem|em|%)){0,3}$/.test(v);\nconst safeLineHeight=v=>!v||/^(normal|[0-9]+(\\.[0-9]+)?|[0-9]+(px|rem|em|%))$/.test(v);
+const safeSize=v=>!v||/^-?\d{1,4}(\.\d{1,2})?(px|rem|em|%|vh|vw)$/.test(v);
+const safeSpacing=v=>!v||/^-?\d{1,4}(px|rem|em|%)(\s+-?\d{1,4}(px|rem|em|%)){0,3}$/.test(v);
+const safeLineHeight=v=>!v||/^(normal|[0-9]+(\\.[0-9]+)?|[0-9]+(px|rem|em|%))$/.test(v);
 const safeFont=v=>!v||/^(system-ui|Arial|Tahoma|sans-serif|serif|monospace|"Noto Sans Arabic"|"Noto Naskh Arabic")$/i.test(v);
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(36);};
 function selectorFor(el){if(el.id)return'#'+CSS.escape(el.id);const parts=[];let node=el;while(node&&node!==document.body){let part=node.tagName.toLowerCase();if(node.classList.length)part+='.'+[...node.classList].filter(c=>!/^(hidden|active|selected|loading|is-|has-)/.test(c)).slice(0,2).map(CSS.escape).join('.');const parent=node.parentElement;if(parent){const peers=[...parent.children].filter(x=>x.tagName===node.tagName);if(peers.length>1)part+=':nth-of-type('+(peers.indexOf(node)+1)+')';}parts.unshift(part);if(parent?.id){parts.unshift('#'+CSS.escape(parent.id));break;}node=parent;}return parts.join('>');}
