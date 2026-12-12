@@ -26,7 +26,8 @@ function setDirectText(el,value){if(el.matches('input,textarea'))return;let node
 function configureAction(el,item,c){
  const old=actionHandlers.get(el);if(old){el.removeEventListener('click',old,true);actionHandlers.delete(el);}
  if(item.protected||isProtected(el)||!el.matches('button,a'))return;
- if(c.enabled===false){const blocked=event=>{event.preventDefault();event.stopImmediatePropagation();};el.addEventListener('click',blocked,true);actionHandlers.set(el,blocked);return;}\n if(!c.actionMode||c.actionMode==='default')return;
+ if(c.enabled===false){const blocked=event=>{event.preventDefault();event.stopImmediatePropagation();};el.addEventListener('click',blocked,true);actionHandlers.set(el,blocked);return;}
+ if(!c.actionMode||c.actionMode==='default')return;
  const handler=event=>{const mode=c.actionMode,target=String(c.actionValue||'').trim();
   if(mode==='confirm'){if(!confirm(target||'هل تريد تنفيذ هذا الإجراء؟')){event.preventDefault();event.stopImmediatePropagation();}return;}
   event.preventDefault();event.stopImmediatePropagation();
