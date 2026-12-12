@@ -48,6 +48,19 @@ for (let i = 0; i < scripts.length; i++) {
     console.error(result.stderr || result.stdout);
   }
 }
+const externalScripts = ["store.js", "scripts/admin-full-customizer.js", "assets/managed-vector-portraits.js"];
+for (const path of externalScripts) {
+  const source = readFileSync(path, "utf8");
+  const file = join(tmpdir(), `mithaq-external-${path.replace(/[^a-z0-9]/gi, "-")}.js`);
+  writeFileSync(file, source, "utf8");
+  const result = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });
+  unlinkSync(file);
+  if (result.status !== 0) {
+    failed = true;
+    console.error(`External script ${path} failed syntax check:`);
+    console.error(result.stderr || result.stdout);
+  }
+}
 const sw = readFileSync("sw.js", "utf8");
 const swFile = join(tmpdir(), "mithaq-sw-check.js");
 writeFileSync(swFile, sw, "utf8");
@@ -73,4 +86,4 @@ if (!worker.includes('/client-error') || !worker.includes('mithaq_report_client_
   console.error("MITHAQ AI Worker is missing the client error reporting endpoint.");
 }
 if (failed) process.exit(1);
-console.log(`MITHAQ static checks passed: required app markers, ${scripts.length} inline scripts, service worker, and AI Worker syntax.`);
+console.log(`MITHAQ static checks passed: required app markers, ${scripts.length} inline scripts, ${externalScripts.length} external scripts, service worker, and AI Worker syntax.`);
