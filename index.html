@@ -318,7 +318,7 @@ body:not(.authenticated)>header,body:not(.authenticated)>main,body:not(.authenti
 #entryLoginForm .login-submit{opacity:1!important;filter:none!important;pointer-events:auto!important;background:linear-gradient(100deg,#155d91,#278fbd)!important;color:#fff!important}
 #entryLoginForm .login-submit:disabled{opacity:.85!important;cursor:wait!important}
 .entry-bottom{position:fixed;bottom:0;left:0;right:0;height:94px;background:#fff;box-shadow:0 -5px 22px #2221;display:flex;justify-content:space-around;align-items:center;z-index:20}
-.entry-bottom button{background:transparent;color:#777;display:grid;justify-items:center;gap:3px;font-size:16px;padding:5px}
+.entry-bottom button{background:transparent;color:#595959;display:grid;justify-items:center;gap:3px;font-size:16px;padding:5px}
 .entry-bottom span{font-size:28px}
 body.authenticated #entryGate{display:none}
 @media(max-width:700px){.entry-top{height:128px;padding:15px 28px}.entry-screen{padding:40px 29px 25px;min-height:calc(100vh - 220px)}.entry-heading{font-size:31px;margin-bottom:42px}.entry-oath{font-size:25px;line-height:1.95;margin-bottom:58px}.entry-pledge{font-size:21px;padding:20px 14px;margin-bottom:56px}.entry-genders{gap:20px;padding:0 8%}.entry-gender{height:225px;border-radius:27px}.entry-gender span{font-size:70px}.entry-gender b{font-size:21px}.entry-gender i{right:25%;font-size:32px}.entry-login-form>label{font-size:22px;margin-bottom:48px}.entry-login-form input{height:82px}.entry-switch{font-size:22px}.entry-bottom{height:94px}}
@@ -1750,7 +1750,7 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
 
 </head>
 <body>
-<div id="entryGate" dir="rtl">
+<div id="entryGate" dir="rtl" role="main" aria-label="بوابة الدخول والتسجيل">
   <div class="entry-top">
     
     <div class="entry-logo"><span>♥</span><b>MITHAQ</b></div>
