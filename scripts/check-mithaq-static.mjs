@@ -28,6 +28,8 @@ const scripts = [];
 const pattern = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
 for (const match of html.matchAll(pattern)) {
   if (/\bsrc\s*=/.test(match[1])) continue;
+  // JSON-LD is structured data, not executable JavaScript.
+  if (/\btype\s*=\s*["']application\/ld\+json["']/i.test(match[1])) continue;
   const source = match[2].trim();
   if (source) scripts.push(source);
 }
