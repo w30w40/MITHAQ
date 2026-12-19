@@ -1,28 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://w30w40.github.io/MITHAQ/</loc>
-    <image:image>
-      <image:loc>https://w30w40.github.io/MITHAQ/icons/mithaq-icon.svg</image:loc>
-      <image:title>شعار ميثاق MITHAQ</image:title>
-    </image:image>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://w30w40.github.io/MITHAQ/about.html</loc>
-    <image:image>
-      <image:loc>https://w30w40.github.io/MITHAQ/icons/mithaq-icon.svg</image:loc>
-      <image:title>شعار ميثاق MITHAQ</image:title>
-    </image:image>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://w30w40.github.io/MITHAQ/how-it-works.html</loc>
-    <image:image>
-      <image:loc>https://w30w40.github.io/MITHAQ/icons/mithaq-icon.svg</image:loc>
-      <image:title>شعار ميثاق MITHAQ</image:title>
-    </image:image>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://w30w40.github.io/MITHAQ/guide-serious-marriage.html</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>
