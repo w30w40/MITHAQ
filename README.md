@@ -6,6 +6,7 @@
 - عن المنصة: https://w30w40.github.io/MITHAQ/about.html
 - طريقة الاستخدام: https://w30w40.github.io/MITHAQ/how-it-works.html
 - دليل التعارف الجاد: https://w30w40.github.io/MITHAQ/guide-serious-marriage.html
+- الأسئلة الشائعة: https://w30w40.github.io/MITHAQ/faq.html
 
 ## فكرة المنصة
 
