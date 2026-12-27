@@ -1841,13 +1841,37 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
 }
 </style>
 
+<style id="mithaq-entry-menu-functional">
+#entryGate .entry-top{position:relative}
+#entryGate .entry-menu{cursor:pointer;touch-action:manipulation;position:relative;z-index:42;border:0;border-radius:9px}
+#entryGate .entry-menu:focus-visible{outline:2px solid #A52B56;outline-offset:2px}
+#entryGate .entry-menu-panel{
+ position:absolute;top:calc(100% + 5px);right:10px;z-index:1000;
+ min-width:190px;max-width:calc(100vw - 20px);padding:7px;
+ background:#fff;border:1px solid #f2c6d5;border-radius:12px;
+ box-shadow:0 8px 24px #53203326;display:flex;flex-direction:column;gap:2px;
+}
+#entryGate .entry-menu-panel[hidden]{display:none!important}
+#entryGate .entry-menu-panel a{
+ display:block;padding:11px 12px;border-radius:8px;color:#A52B56;
+ text-decoration:none;font-size:14px;line-height:1.4;text-align:right;
+}
+#entryGate .entry-menu-panel a:hover,
+#entryGate .entry-menu-panel a:focus-visible{background:#FFF0F5;outline:none}
+</style>
+
 </head>
 <body>
 <div id="entryGate" dir="rtl">
   <div class="entry-top">
     
     <div class="entry-logo"><img src="./icons/mithaq-icon.svg" alt="شعار ميثاق MITHAQ" width="42" height="42" decoding="async"><b>MITHAQ</b></div>
-    <button class="entry-menu" type="button" aria-label="القائمة">☰</button>
+    <button class="entry-menu" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="entryMenuPanel">☰</button>
+    <nav id="entryMenuPanel" class="entry-menu-panel" aria-label="القائمة الرئيسية" hidden>
+      <a href="./about.html">عن ميثاق</a>
+      <a href="./how-it-works.html">كيفية الاستخدام</a>
+      <a href="./guide-serious-marriage.html">دليل الزواج الجاد</a>
+    </nav>
   </div>
   <section id="entrySignup" class="entry-screen">
     <div id="entryChooseGender" class="entry-form">
@@ -2380,6 +2404,28 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
 })();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+
+<script id="mithaq-entry-menu-behavior">
+(()=>{
+ const gate=document.getElementById('entryGate');
+ if(!gate)return;
+ const button=gate.querySelector('.entry-menu');
+ const panel=gate.querySelector('#entryMenuPanel');
+ if(!button||!panel||button.dataset.menuReady==='1')return;
+ const close=()=>{panel.hidden=true;button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','فتح القائمة');};
+ button.dataset.menuReady='1';
+ button.addEventListener('click',()=>{
+   const opening=panel.hidden;
+   panel.hidden=!opening;
+   button.setAttribute('aria-expanded',String(opening));
+   button.setAttribute('aria-label',opening?'إغلاق القائمة':'فتح القائمة');
+ });
+ document.addEventListener('click',event=>{
+   if(!gate.contains(event.target)||(!button.contains(event.target)&&!panel.contains(event.target)))close();
+ });
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')close();});
+})();
+</script>
 
 const entryGate=document.getElementById('entryGate');
 function showEntry(which){document.getElementById('entrySignup').hidden=which!=='signup';document.getElementById('entryLogin').hidden=which!=='login';window.scrollTo(0,0);}
