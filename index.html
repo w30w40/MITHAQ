@@ -311,7 +311,7 @@ footer{color:#8a9aad}
 @media(max-width:700px){.mooda-nav{position:sticky;top:5px;z-index:10;background:#fff;box-shadow:0 5px 20px #183e3010}.mooda-nav button{padding:13px 4px;font-size:13px}}
 </style>
 <style id="mithaq-entry-design">
-#entryGate{min-height:100vh;background:#fff9fa;color:#343b43;font-family:"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:94px}
+#entryGate{position:relative;isolation:isolate;z-index:100;min-height:100vh;background:#fff9fa;color:#343b43;font-family:"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:94px}
 body:not(.authenticated)>header,body:not(.authenticated)>main,body:not(.authenticated)>footer{display:none!important}
 .entry-top{height:128px;background:linear-gradient(110deg,#d94368,#ef7897);display:flex;align-items:center;justify-content:space-between;padding:18px 28px;color:#fff}
 .entry-lang{border-radius:28px;background:#e4f5ff;color:#28678d;padding:12px 18px;font-size:18px}
@@ -1877,7 +1877,7 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
     <button type="button" data-entry="signup"><span>👫</span>الأعضاء</button>
     <button type="button" data-entry="login"><span>🚪</span>الدخول</button>
   </div>
-  <nav class="entry-seo-links" aria-label="روابط تعريفية" style="position:fixed;bottom:94px;left:0;right:0;z-index:19;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px;padding:8px 10px;background:#fff;color:#d44f6e;font-size:13px">
+  <nav class="entry-seo-links" aria-label="روابط تعريفية" style="position:relative;z-index:auto;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px;padding:10px;margin:12px auto 8px;background:transparent;color:#d44f6e;font-size:13px">
     <a href="./about.html" style="color:inherit;text-decoration:none">عن ميثاق</a>
     <a href="./how-it-works.html" style="color:inherit;text-decoration:none">كيفية الاستخدام</a>
     <a href="./guide-serious-marriage.html" style="color:inherit;text-decoration:none">دليل الزواج الجاد</a>
