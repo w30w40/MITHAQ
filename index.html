@@ -63,7 +63,7 @@ footer{text-align:center;padding:22px;color:#87928b;font-size:12px}@media(max-wi
 .member-topbar{display:none}
 .member-drawer,.member-drawer-backdrop{display:none}
 /* Prevent the signup/login gate from flashing during asynchronous session restoration. */
-html.mithaq-auth-pending #entryGate{display:none!important}
+/* Keep signup and login visible while session restoration is pending. */
 /* Keep the app shell visually stable while auth is restored; no full-screen loader. */
 /* Keep the public entry screen visible while Supabase restores a saved session. */
 html[data-mithaq-initial-route] .tab{display:none!important}
