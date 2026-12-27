@@ -3214,6 +3214,12 @@ async function restoreAuthSession(){
   }
  }finally{
   document.documentElement.classList.remove('mithaq-auth-pending');
+  // Never restore a member-page scroll position onto the public entry screen.
+  if(!document.body.classList.contains('authenticated')){
+   document.documentElement.removeAttribute('data-mithaq-initial-route');
+   try{sessionStorage.removeItem('mithaq-silent-update-scroll-v1');}catch(_){}
+   window.scrollTo(0,0);
+  }
  }
 }
 let mithaqLastClientErrorSentAt=0;
