@@ -2406,7 +2406,7 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 
-<script id="mithaq-entry-menu-behavior">
+
 (()=>{
  const gate=document.getElementById('entryGate');
  if(!gate)return;
@@ -2426,7 +2426,6 @@ body.authenticated.mithaq-main-admin .mithaq-bottom-nav{grid-template-columns:re
  });
  document.addEventListener('keydown',event=>{if(event.key==='Escape')close();});
 })();
-</script>
 
 const entryGate=document.getElementById('entryGate');
 function showEntry(which){document.getElementById('entrySignup').hidden=which!=='signup';document.getElementById('entryLogin').hidden=which!=='login';window.scrollTo(0,0);}
